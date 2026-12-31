@@ -13,12 +13,13 @@ main{width:min(620px,100%)}h1{font-size:26px;margin:0 0 18px;font-weight:600}
 </style></head><body><main>
 <h1>La chaîne de Lily, en direct</h1>
 <div class="gros" id="cartes">…</div><p id="mot">personnes ont fait leur carte</p>
-<div class="barre"><i id="part"></i></div><p class="reste" id="visites"></p><p class="reste" id="maj"></p>
+<div class="barre"><i id="part"></i></div><p class="reste" id="visites"></p><p class="reste" id="maj"></p><p class="reste" style="font-size:15px;color:#aca1d2">Cet appareil ne compte pas dans le total : tu peux tester sans fausser les chiffres.</p>
 </main><script>
-const B='https://abacus.jasoncameron.dev/get/'+(location.hostname==='lilynovinski.github.io'?'chaine-2027-q7v4':'chaine-2027-test')+'/';
+try{localStorage.setItem('2027-moi','1')}catch{}
+const B='https://abacus.jasoncameron.dev/get/'+(location.hostname==='lilynovinski.github.io'?'chaine-lily-2027-go':'chaine-2027-test')+'/';
 const lire=async k=>{const r=await fetch(B+k,{cache:'no-store',referrerPolicy:'no-referrer'});if(r.status===404)return 0;if(!r.ok)throw 0;return(await r.json()).value};
 async function maj(){try{const[c,v]=await Promise.all([lire('cartes'),lire('visites')]),f=n=>n.toLocaleString('fr-FR');
-cartes.textContent=f(c);part.style.width=(v?Math.min(100,c/v*100):0)+'%';mot.textContent=c>1?'personnes ont fait leur carte':'personne a fait sa carte';visites.textContent=`${f(v)} ${v>1?'personnes ont':'personne a'} ouvert la page`+(v?`, donc ${Math.min(100,Math.round(c/v*100))} % de cartes faites.`:'.');
+cartes.textContent=f(c);part.style.width=(v?Math.min(100,c/v*100):0)+'%';mot.textContent=c===0?'carte pour l’instant':c>1?'personnes ont fait leur carte':'personne a fait sa carte';visites.textContent=`${f(v)} ${v>1?'personnes ont':'personne a'} ouvert la page`+(v?`, donc ${Math.min(100,Math.round(c/v*100))} % de cartes faites.`:'.');
 document.getElementById('maj').textContent='Mis à jour à '+new Date().toLocaleTimeString('fr-FR')}catch{document.getElementById('maj').textContent='Le compteur ne répond pas, nouvel essai dans 20 secondes.'}}
 maj();setInterval(maj,20000);
 </script></body></html>

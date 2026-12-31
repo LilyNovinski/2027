@@ -186,9 +186,10 @@ const verifier=n=>SERVEUR?Promise.race([fetch(gifPerso(n),{method:'HEAD',referre
 const gifDiscord=()=>serveurOk?gifPerso(nomCree):`${SITE}gif/${langue}.gif`;
 
 /* Compteur anonyme : +1 par appareil, rien d'autre n'est envoyé */
-const enLigne=location.hostname==='lilynovinski.github.io',CPT='https://abacus.jasoncameron.dev',ESPACE=enLigne?'chaine-2027-q7v4':'chaine-2027-test';
+const enLigne=location.hostname==='lilynovinski.github.io',CPT='https://abacus.jasoncameron.dev',ESPACE=enLigne?'chaine-lily-2027-go':'chaine-2027-test';
 let dernier=-1;const total=n=>{dernier=n;$('total').textContent=n>=10?L().total.replace('{n}',n.toLocaleString(langue)):L().prems;$('total').style.visibility='visible'};
-async function compter(cle){try{const m='2027-'+cle;if(localStorage.getItem(m))return;localStorage.setItem(m,'1');
+async function compter(cle){try{const m='2027b-'+cle;if(localStorage.getItem('2027-moi')||localStorage.getItem('2027-cartes')||localStorage.getItem(m))return; // les appareils de Lily (page de suivi ouverte, ou test d'avant le lancement) ne comptent pas
+  localStorage.setItem(m,'1');
   const x=await fetch(`${CPT}/hit/${ESPACE}/${cle}`,{referrerPolicy:'no-referrer'});if(!x.ok){localStorage.removeItem(m);return}return(await x.json()).value}catch{}}
 compter('visites');
 fetch(`${CPT}/get/${ESPACE}/cartes`,{referrerPolicy:'no-referrer'}).then(x=>x.ok?x.json():null).then(v=>total(v?v.value:0)).catch(()=>total(0));
