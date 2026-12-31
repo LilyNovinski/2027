@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bonne année 2027 : la chaîne de Lily</title>
+<meta name="description" content="Mets ton pseudo sur la carte et fais tourner !">
+<meta name="theme-color" content="#ff6fb0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lilynovinski.github.io/2027/">
+<meta property="og:site_name" content="La chaîne de Lily">
+<meta property="og:title" content="Bonne année 2027 ! À toi d'entrer dans la chaîne">
+<meta property="og:description" content="Mets ton pseudo sur la carte et fais tourner !">
+<meta property="og:image" content="https://lilynovinski.github.io/2027/apercu.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--nuit:#0b0826;--prune:#211243;--creme:#fff3dc;--or:#ffd98a;--rose:#ff5fa3;--doux:#c9bfe6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:var(--nuit);color:var(--creme);font:17px/1.5 Bahnschrift,"DIN Alternate",Roboto,system-ui,sans-serif;display:grid;place-items:center;padding:20px 16px 32px}
+main{width:min(860px,100%)}
+h1{font-size:clamp(25px,5.4vw,40px);line-height:1.12;margin:0 0 6px;text-wrap:balance}
+.intro{margin:0 0 18px;color:var(--doux)}
+.carte{position:relative;aspect-ratio:2;background:var(--prune);overflow:hidden}
+.carte img,.carte canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.carte canvas{pointer-events:none}
+form{display:flex;gap:10px;margin:18px 0 0}
+label{display:block;margin-top:20px;font-weight:600}
+label+form{margin-top:6px}
+input{flex:1;min-width:0;font:inherit;font-size:20px;padding:12px 16px;color:var(--creme);background:var(--prune);border:2px solid #57428f;border-radius:12px}
+input::placeholder{color:#a094c8}
+button,.btn{font:inherit;font-weight:600;cursor:pointer;border:0;border-radius:12px;padding:13px 20px;text-decoration:none;text-align:center;background:#38246b;color:var(--creme)}
+.fort{background:var(--rose);color:#2a0618}
+button:hover,.btn:hover{filter:brightness(1.1)}
+button:disabled{opacity:.6;cursor:default}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.actions>*{flex:1 1 170px}
+#etat{min-height:1.5em;margin:12px 0 0;color:var(--or)}
+footer{margin-top:22px;font-size:14px;color:var(--doux)}
+@media(max-width:520px){form{flex-direction:column}form button{width:100%}}
+</style>
+</head>
+<body>
+<main>
+  <h1 id="titre">Entre dans la chaîne de Lily</h1>
+  <p class="intro">Mets ton pseudo sur la carte, puis envoie-la partout.</p>
+  <div class="carte"><img id="fond" src="carte.jpg" alt="Carte Bonne année 2027 signée Lily, avec des feux d'artifice"><canvas id="texte" width="1200" height="600"></canvas></div>
+  <label for="pseudo">Ton pseudo</label>
+  <form id="f"><input id="pseudo" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="ex. max" required><button class="fort" id="creer">Créer mon GIF</button></form>
+  <p id="etat" role="status"></p>
+  <div class="actions" id="actions" hidden>
+    <button class="fort" id="envoyer" hidden>Envoyer</button>
+    <a class="btn fort" id="gif">Télécharger le GIF</a>
+    <button id="copier">Copier le message</button>
+    <button id="hd">Image HD</button>
+  </div>
+  <footer>Ton pseudo n'est enregistré nulle part : la carte est fabriquée sur ton appareil. Lily sur Discord : @lilynovinski</footer>
+</main>
+<script>
+const $=i=>document.getElementById(i), SITE='https://lilynovinski.github.io/2027/';
+const FONT='Bahnschrift,"DIN Alternate",Roboto,system-ui,sans-serif';
+const propre=s=>Array.from(s.normalize('NFC').replace(/[^\p{L}\p{N}\p{M}\p{Extended_Pictographic}\u200d\ufe0f ._'’\-]/gu,'').replace(/\s+/g,' ').trim()).slice(0,20).join('');
+
+/* Le pseudo, dessiné par-dessus le fond (repère 1200 × 600) */
+function ecrire(c,nom,k){
+  c.save();c.scale(k,k);c.textBaseline='alphabetic';
+  const poser=(morceaux,x,y,taille,max,poids)=>{
+    let t=taille;const larg=()=>{c.font=`${poids} ${t}px ${FONT}`;return morceaux.reduce((n,m)=>n+c.measureText(m[0]).width,0)};
+    let w=larg();while(w>max&&t>9){t-=.5;w=larg()}
+    let px=x-w/2;c.textAlign='left';
+    for(const [s,col] of morceaux){c.fillStyle=col;c.shadowColor='rgba(8,4,28,.95)';c.shadowBlur=9*k;c.fillText(s,px,y);c.shadowBlur=3*k;c.fillText(s,px,y);px+=c.measureText(s).width}};
+  poser([[nom,'#ffd98a'],[" te passe l'étincelle",'#fff3dc']],796,415,36,660,'600');
+  poser([[nom,'#fff4de']],552,541,21,112,'600');
+  c.restore();
+}
+
+/* GIF : on relit le fond, on pose le pseudo, on réécrit. Même palette, donc aucune perte. */
+function lireGif(b){
+  let p=13;const w=b[6]|b[7]<<8,h=b[8]|b[9]<<8,n=2<<(b[10]&7),pal=b.slice(p,p+n*3);p+=n*3;
+  const images=[];let delai=5,trans=-1;
+  const blocs=()=>{const t=[];let l;while(l=b[p++]){t.push(b.subarray(p,p+l));p+=l}return t};
+  for(;;){const o=b[p++];
+    if(o===0x21){const e=b[p++];if(e===0xf9){trans=b[p+1]&1?b[p+4]:-1;delai=b[p+2]|b[p+3]<<8}blocs()}
+    else if(o===0x2c){const x=b[p]|b[p+1]<<8,y=b[p+2]|b[p+3]<<8,iw=b[p+4]|b[p+5]<<8,ih=b[p+6]|b[p+7]<<8,fl=b[p+8];p+=9;
+      if(fl&0xc0)throw Error('format');const min=b[p++];images.push({x,y,w:iw,h:ih,delai,trans,min,d:blocs()})}
+    else break}
+  return{w,h,pal,n,images};
+}
+function delzw(im){
+  const out=new Uint8Array(im.w*im.h),pre=new Uint16Array(4096),suf=new Uint8Array(4096),pile=new Uint8Array(4097),clear=1<<im.min;
+  let taille=im.min+1,suiv=clear+2,vieux=-1,prem=0,acc=0,nb=0,o=0;for(let i=0;i<clear;i++)suf[i]=i;
+  for(const bl of im.d)for(let i=0;i<bl.length;i++){acc|=bl[i]<<nb;nb+=8;
+    while(nb>=taille){let c=acc&((1<<taille)-1);acc>>>=taille;nb-=taille;
+      if(c===clear){taille=im.min+1;suiv=clear+2;vieux=-1;continue}if(c===clear+1)return out;
+      if(vieux<0){out[o++]=prem=suf[c];vieux=c;continue}
+      const recu=c;let s=0;if(c>=suiv){pile[s++]=prem;c=vieux}while(c>=clear){pile[s++]=suf[c];c=pre[c]}prem=suf[c];pile[s++]=prem;
+      while(s)out[o++]=pile[--s];if(suiv<4096){pre[suiv]=vieux;suf[suiv++]=prem;if(suiv===1<<taille&&taille<12)taille++}vieux=recu}}
+  return out;
+}
+class Sortie{constructor(){this.b=new Uint8Array(1<<22);this.n=0}
+  o(v){if(this.n===this.b.length){const a=new Uint8Array(this.b.length*2);a.set(this.b);this.b=a}this.b[this.n++]=v}
+  s(v){this.o(v&255);this.o(v>>8&255)}}
+const cles=new Int32Array(1<<15),vals=new Uint16Array(1<<15);
+function lzw(px,out){
+  out.o(8);let acc=0,nb=0,taille=9,suiv=258,bloc=[];
+  const vider=()=>{if(bloc.length){out.o(bloc.length);for(const v of bloc)out.o(v);bloc=[]}};
+  const mettre=c=>{acc|=c<<nb;nb+=taille;while(nb>=8){bloc.push(acc&255);acc>>>=8;nb-=8;if(bloc.length===255)vider()}};
+  cles.fill(-1);mettre(256);let cur=px[0];
+  for(let i=1;i<px.length;i++){const k=cur<<8|px[i];let h=(k*40503>>>5)&32767;while(cles[h]!==-1&&cles[h]!==k)h=h+1&32767;
+    if(cles[h]===k){cur=vals[h];continue}
+    mettre(cur);if(suiv<4096){if(suiv===1<<taille)taille++;cles[h]=k;vals[h]=suiv++}else{mettre(256);cles.fill(-1);taille=9;suiv=258}cur=px[i]}
+  mettre(cur);mettre(257);if(nb)bloc.push(acc&255);vider();out.o(0);
+}
+let base;
+const charger=()=>base||=fetch('base.gif').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>lireGif(new Uint8Array(b))).catch(e=>{base=null;throw e});
+async function fabriquer(nom,avance){
+  const G=await charger(),{w,h,pal}=G,N=w*h,cv=document.createElement('canvas');cv.width=w;cv.height=h;
+  const c=cv.getContext('2d',{willReadFrequently:true});ecrire(c,nom,w/1200);const T=c.getImageData(0,0,w,h).data,zone=[];
+  for(let i=0;i<N;i++)if(T[i*4+3]>3)zone.push(i);
+  const tr=G.images.find(i=>i.trans>=0)?.trans??255,memo=new Map();
+  const proche=(r,g,b)=>{const k=r>>2<<12|g>>2<<6|b>>2;let v=memo.get(k);if(v!==undefined)return v;let m=1e9;for(let i=0;i<G.n;i++){if(i===tr)continue;const x=pal[i*3]-r,y=pal[i*3+1]-g,z=pal[i*3+2]-b,d=x*x*2+y*y*4+z*z*3;if(d<m){m=d;v=i}}memo.set(k,v);return v};
+  const out=new Sortie(),plein=new Uint8Array(N),avant=new Uint8Array(N).fill(tr),ici=new Uint8Array(N);
+  for(const ch of'GIF89a')out.o(ch.charCodeAt());out.s(w);out.s(h);out.o(0xf7);out.o(0);out.o(0);for(let i=0;i<768;i++)out.o(pal[i]||0);
+  for(const v of[0x21,0xff,11])out.o(v);for(const ch of'NETSCAPE2.0')out.o(ch.charCodeAt());for(const v of[3,1,0,0,0])out.o(v);
+  for(let f=0;f<G.images.length;f++){const im=G.images[f],d=delzw(im);
+    for(let y=0,q=0;y<im.h;y++)for(let x=0,o=(y+im.y)*w+im.x;x<im.w;x++,q++,o++)if(d[q]!==im.trans)plein[o]=d[q];
+    ici.set(plein);for(const i of zone){const a=T[i*4+3]/255,p=plein[i]*3;ici[i]=proche(pal[p]*(1-a)+T[i*4]*a,pal[p+1]*(1-a)+T[i*4+1]*a,pal[p+2]*(1-a)+T[i*4+2]*a)}
+    const px=new Uint8Array(N);for(let i=0;i<N;i++){px[i]=f&&ici[i]===avant[i]?tr:ici[i]}avant.set(ici);
+    for(const v of[0x21,0xf9,4,f?5:4])out.o(v);out.s(im.delai);out.o(tr);out.o(0);out.o(0x2c);out.s(0);out.s(0);out.s(w);out.s(h);out.o(0);lzw(px,out);
+    if(f%4===3){avance((f+1)/G.images.length);await new Promise(r=>setTimeout(r))}}
+  out.o(0x3b);return new Blob([out.b.subarray(0,out.n)],{type:'image/gif'});
+}
+
+/* Interface */
+const ctx=$('texte').getContext('2d');let url,fichier,nomCree='',tour=0;
+const venu=(()=>{try{return propre(decodeURIComponent(location.hash.slice(1)))}catch{return''}})();
+if(venu)$('titre').textContent=`${venu} te passe l'étincelle. À ton tour !`;
+const apercu=()=>{const n=propre($('pseudo').value)||venu||'Ton pseudo';ctx.clearRect(0,0,1200,600);ecrire(ctx,n,1)};
+const nomFichier=e=>`2027-lily-${nomCree.normalize('NFD').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'carte'}.${e}`;
+const message=()=>`Bonne année 2027 ! 🎆 ${nomCree} te passe l'étincelle de Lily ✨\nMets ton pseudo dessus et fais tourner 👉 ${SITE}#${encodeURIComponent(nomCree)}`;
+$('pseudo').addEventListener('input',()=>{tour++;$('actions').hidden=true;$('etat').textContent='';$('texte').hidden=false;$('creer').disabled=false;if(nomCree){$('fond').src='carte.jpg';nomCree=''}apercu()});
+$('f').addEventListener('submit',async e=>{e.preventDefault();const n=propre($('pseudo').value);if(!n){$('etat').textContent='Écris un pseudo avec des lettres ou des chiffres.';return}
+  const moi=++tour;$('creer').disabled=true;$('etat').textContent='Je prépare ta carte…';
+  try{const b=await fabriquer(n,k=>{if(moi===tour)$('etat').textContent=`Je prépare ta carte… ${Math.round(k*100)} %`});if(moi!==tour)return;
+    nomCree=n;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);fichier=new File([b],nomFichier('gif'),{type:'image/gif'});
+    $('fond').src=url;$('texte').hidden=true;$('gif').href=url;$('gif').download=fichier.name;
+    const tactile=matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[fichier]});$('envoyer').hidden=!tactile;$('gif').classList.toggle('fort',!tactile);
+    $('actions').hidden=false;$('etat').textContent=tactile?"C'est prêt ! Envoie ton GIF, puis colle le message avec.":"C'est prêt ! Télécharge ton GIF, dépose-le sur Discord et colle le message avec.";
+  }catch(err){console.error(err);if(moi===tour)$('etat').textContent='Le GIF n’a pas pu être créé. Vérifie ta connexion et réessaie.'}
+  finally{if(moi===tour)$('creer').disabled=false}});
+$('envoyer').onclick=()=>navigator.share({files:[fichier]}).catch(()=>{});
+$('copier').onclick=async()=>{try{await navigator.clipboard.writeText(message());$('etat').textContent='Message copié, colle-le avec ton GIF.'}catch{prompt('Copie ce message :',message())}};
+$('hd').onclick=async()=>{const im=new Image();im.src='carte.jpg';await im.decode();const c=document.createElement('canvas');c.width=2400;c.height=1200;const x=c.getContext('2d');x.drawImage(im,0,0,2400,1200);ecrire(x,nomCree,2);
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nomFichier('jpg');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)},'image/jpeg',.93)};
+apercu();document.fonts?.ready.then(apercu);
+</script>
+</body>
+</html>
