@@ -142,9 +142,9 @@ footer{margin-top:30px;font-size:14px;color:#aca1d2;text-align:center;text-wrap:
       <div class="msg"><div id="avatar"></div><div><strong class="nom"></strong><i id="heure"></i><br><span id="ligne1"></span> <span id="main"></span><br>✨ <span data-t="fais">Fais ta carte ici :</span> <u id="adresse" dir="ltr"></u><canvas id="mini" width="640" height="480"></canvas></div></div>
     </figure>
   </section>
-  <footer data-t="pied">Ton pseudo n'est enregistré nulle part. On compte juste les visites et les cartes, sans savoir qui les fait. Lily sur Discord : @lilynovinski</footer>
+  <footer data-t="pied">Ton pseudo sert juste à fabriquer ta carte et ton GIF. On compte juste les visites et les cartes, sans savoir qui les fait. Lily sur Discord : @lilynovinski</footer>
 </main>
-<script src="langues.js?v=4"></script>
+<script src="langues.js?v=5"></script>
 <script src="gif.js?v=3"></script>
 <script>
 const $=i=>document.getElementById(i), SITE='https://lilynovinski.github.io/2027/';
@@ -170,7 +170,7 @@ function ecrire(c,nom,k,textes){ // carte large : repère 1200 × 600
   if(textes)c.drawImage(textes,0,0,1200*k,600*k);
   poser(c,k,decoupe(nom),796,415,36,680,'600');poser(c,k,[[nom,'#fff4de']],552,541,21,112,'600');
 }
-async function mini(nom){const l=langue;const[f,t]=await Promise.all([miniFond||=image('mini.jpg?v=3'),calque('h-'+l)]);if(l!==langue)return;const c=$('mini').getContext('2d');c.drawImage(f,0,0,640,480);c.drawImage(t,0,0,640,480);poser(c,640/1200,[[nom,'#ffd98a']],862,L().rtl?632:568,56,580,'700')}
+async function mini(nom){const l=langue;if(!serveurOk){const g=await image(`gif/${l}.gif?v=3`);if(l===langue)$('mini').getContext('2d').drawImage(g,0,0,640,480);return}const[f,t]=await Promise.all([miniFond||=image('mini.jpg?v=3'),calque('h-'+l)]);if(l!==langue)return;const c=$('mini').getContext('2d');c.drawImage(f,0,0,640,480);c.drawImage(t,0,0,640,480);poser(c,640/1200,[[nom,'#ffd98a']],862,L().rtl?632:568,56,580,'700')}
 
 let base;
 const charger=()=>base||=fetch('fond.gif?v=3').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>lireGif(new Uint8Array(b))).catch(e=>{base=null;throw e});
@@ -178,9 +178,9 @@ async function monGif(nom,avance){const[G,t]=await Promise.all([charger(),calque
   return new Blob([await fabriquer(G,c.getImageData(0,0,G.w,G.h).data,avance)],{type:'image/gif'})}
 
 /* GIF Discord au nom de la personne : fabriqué par le petit serveur. S'il ne répond pas, GIF commun de la même langue. */
-const SERVEUR='';let serveurOk=false;
+const SERVEUR='https://chaine-lily.chaine-lily.workers.dev';let serveurOk=false;
 const gifPerso=n=>`${SERVEUR}/g/${langue}/${encodeURIComponent(n).replace(/'/g,'%27')}.gif`;
-const verifier=n=>{serveurOk=false;if(!SERVEUR)return;const u=gifPerso(n);fetch(u,{method:'HEAD',referrerPolicy:'no-referrer'}).then(x=>{if(x.ok&&u===gifPerso(nomCree))serveurOk=true}).catch(()=>{})};
+const verifier=n=>SERVEUR?Promise.race([fetch(gifPerso(n),{method:'HEAD',referrerPolicy:'no-referrer'}).then(x=>x.ok&&!x.redirected),new Promise(r=>setTimeout(r,2500,false))]).catch(()=>false):Promise.resolve(false);
 const gifDiscord=()=>serveurOk?gifPerso(nomCree):`${SITE}gif/${langue}.gif`;
 
 /* Compteur anonyme : +1 par appareil, rien d'autre n'est envoyé */
@@ -255,10 +255,10 @@ const changerLangue=l=>{if(l===langue)return;langue=l;try{localStorage.setItem('
 $('pseudo').addEventListener('input',()=>{tour++;$('actions').hidden=true;$('fil2').classList.remove('on');$('etat').textContent='';$('texte').hidden=false;$('creer').disabled=false;if(nomCree||$('fond').dataset.venu){animer();nomCree=''}apercu()});
 async function creer(discret){const n=propre($('pseudo').value);if(!n){$('etat').textContent=L().vide;return}
   const moi=++tour;$('creer').disabled=true;$('etat').textContent=L().prep;
-  try{const b=await monGif(n,k=>{if(moi===tour)$('etat').textContent=`${L().prep} ${Math.round(k*100)} %`});if(moi!==tour)return;
+  try{const reponse=verifier(n),b=await monGif(n,k=>{if(moi===tour)$('etat').textContent=`${L().prep} ${Math.round(k*100)} %`}),ok=await reponse;if(moi!==tour)return;serveurOk=ok;
     compter('cartes').then(v=>v&&total(v));
     nomCree=n;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);fichier=new File([b],nomFichier('gif'),{type:'image/gif'});
-    $('fond').src=url;$('texte').hidden=true;$('gif').href=url;$('gif').download=fichier.name;verifier(n);remplirApercu();
+    $('fond').src=url;$('texte').hidden=true;$('gif').href=url;$('gif').download=fichier.name;remplirApercu();
     $('suite').textContent='';$('actions').hidden=false;$('etat').textContent=L().pret;if(discret){fils();return}
     document.activeElement.blur?.();setTimeout(()=>{if(moi!==tour)return;fils();$('fil2').classList.add('on');if($('discord').getBoundingClientRect().bottom>innerHeight)$('discord').scrollIntoView({block:'end',behavior:calme?'auto':'smooth'})},600);ciel.fete($('carte'));
   }catch(err){console.error(err);if(moi===tour)$('etat').textContent=L().erreur}
