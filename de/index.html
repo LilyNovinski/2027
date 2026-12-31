@@ -32,10 +32,25 @@ main{position:relative;width:min(880px,100%)}
 #fils .on path{stroke-dashoffset:0}
 #fils circle{fill:#fff6ec;opacity:0;transition:opacity .3s .7s;filter:drop-shadow(0 0 7px #ff9a78)}
 #fils .on circle{opacity:1}
-.langue{display:flex;align-items:center;gap:8px;width:max-content;margin:0 0 14px auto;padding-inline:14px 6px;border-radius:99px;background:#1a1040cc;color:var(--doux)}
+.langue{position:relative;z-index:5;width:max-content;margin:0 0 14px auto}
 [dir=rtl] .langue{margin:0 auto 14px 0}
-.langue:hover{color:var(--creme);background:#281a5a}
-.langue select{font:inherit;font-size:16px;color:inherit;background:none;border:0;padding:9px 6px;cursor:pointer;outline-offset:2px}.langue option{color:#111;background:#fff}
+#langue{display:flex;align-items:center;gap:9px;font:inherit;font-size:16px;color:var(--doux);background:#1a1040cc;border:1.5px solid transparent;border-radius:99px;padding:8px 14px;min-height:44px;cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+#langue:hover,#langue[aria-expanded=true]{color:var(--creme);background:#281a5a}
+#langue[aria-expanded=true]{border-color:var(--rose)}
+#langue:focus-visible{outline:2px solid var(--or);outline-offset:3px}
+#langue .fleche{width:14px;height:14px;transition:transform .25s}
+#langue[aria-expanded=true] .fleche{transform:rotate(180deg)}
+#langues{position:absolute;top:calc(100% + 8px);inset-inline-end:0;min-width:100%;width:max-content;max-height:min(440px,calc(100dvh - 100px));overflow:auto;overscroll-behavior:contain;margin:0;padding:7px;list-style:none;border:1.5px solid var(--bord);border-radius:20px;background:#140b36;box-shadow:0 18px 44px #04021acc;outline:0;scrollbar-width:thin;scrollbar-color:var(--bord) transparent;transform-origin:top;animation:deroule .2s cubic-bezier(.2,.8,.2,1)}
+#langues[hidden]{display:none}
+@keyframes deroule{from{opacity:0;transform:translateY(-6px) scaleY(.94)}}
+#langues li{position:relative;display:flex;align-items:center;min-height:42px;padding-inline:40px 22px;border-radius:13px;color:var(--doux);cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+/* le fil de la chaîne : une perle par langue, allumée sur celle choisie */
+#langues li::before{content:"";position:absolute;inset-block:0;inset-inline-start:18.5px;width:2px;background:#ff5fa366}
+#langues li:first-child::before{top:50%}#langues li:last-child::before{bottom:50%}
+#langues li::after{content:"";position:absolute;top:calc(50% - 4px);inset-inline-start:15.5px;width:8px;height:8px;border-radius:50%;background:#7a4a86}
+#langues li.vise{background:#33226e;color:var(--creme)}
+#langues li[aria-selected=true]{color:var(--or)}
+#langues li[aria-selected=true]::after{background:var(--creme);box-shadow:0 0 0 2px var(--rose),0 0 12px 3px var(--rose)}
 #actions{direction:ltr}[dir=rtl] #actions>*{direction:rtl}
 header{text-align:center;margin-bottom:22px}
 h1{font-size:clamp(28px,5.6vw,48px);line-height:1.08;margin:0;font-weight:700;text-wrap:balance;overflow-wrap:anywhere}
@@ -102,7 +117,7 @@ footer{margin-top:30px;font-size:14px;color:#aca1d2;text-align:center;text-wrap:
 <body>
 <canvas id="ciel" aria-hidden="true"></canvas>
 <main>
-  <div class="langue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3"/></svg><select id="langue" aria-label="Langue"></select></div>
+  <div class="langue"><button type="button" id="langue" aria-haspopup="listbox" aria-expanded="false" aria-controls="langues"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3"/></svg><span id="langueNom">Français</span><svg class="i fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><ul id="langues" role="listbox" tabindex="-1" hidden></ul></div>
   <svg id="fils" aria-hidden="true"><g id="fil1"><path class="halo" pathLength="1"/><path class="trait" pathLength="1"/><circle r="5.5"/></g><g id="fil2"><path class="halo" pathLength="1"/><path class="trait" pathLength="1"/><circle r="5.5"/></g></svg>
   <header>
     <h1 id="titre">Entre dans la chaîne de Lily</h1>
@@ -218,10 +233,25 @@ function remplirApercu(){const n=nomCree;for(const x of document.querySelectorAl
 function traduire(){const T=L();document.documentElement.lang=langue;document.documentElement.dir=T.rtl?'rtl':'ltr';document.title=`${T.an} · Lily`;
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[e.dataset.t];if(tactile)$('lien').lastElementChild.textContent=T.ailleurs;
   if(venu){const b=document.createElement('b');b.textContent=venu;$('titre').replaceChildren(...T.passe.split(/(\{n\})/).filter(Boolean).map(s=>s==='{n}'?b:s),(T.rtl?'. ':'. ')+T.tour)}else $('titre').textContent=T.h1;
-  $('pseudo').placeholder=T.champ;$('pseudo').setAttribute('aria-label',T.champ);$('langue').setAttribute('aria-label',T.langue);$('manuel').setAttribute('aria-label',T.apercu);
+  $('pseudo').placeholder=T.champ;$('pseudo').setAttribute('aria-label',T.champ);$('langueNom').textContent=T.nom;$('langue').setAttribute('aria-label',`${T.langue} : ${T.nom}`);$('langues').setAttribute('aria-label',T.langue);for(const o of $('langues').children)o.setAttribute('aria-selected',o.dataset.l===langue);$('manuel').setAttribute('aria-label',T.apercu);
   document.querySelectorAll('#doigt input').forEach((b,i)=>b.setAttribute('aria-label',T.tons[i]));$('suite').textContent='';$('manuel').hidden=true;if(dernier>=0)total(dernier);apercu()}
-$('langue').append(...Object.entries(LANGUES).map(([k,v])=>new Option(v.nom,k)));$('langue').value=langue;
-$('langue').onchange=()=>{langue=$('langue').value;try{localStorage.setItem('2027-langue',langue)}catch{}const refaire=!!nomCree;traduire();$('discord').classList.remove('fait');animer();if(refaire)creer(true);else{tour++;$('creer').disabled=false;$('etat').textContent='';accueillir()}requestAnimationFrame(fils)};
+const changerLangue=l=>{if(l===langue)return;langue=l;try{localStorage.setItem('2027-langue',langue)}catch{}const refaire=!!nomCree;traduire();$('discord').classList.remove('fait');animer();if(refaire)creer(true);else{tour++;$('creer').disabled=false;$('etat').textContent='';accueillir()}requestAnimationFrame(fils)};
+{ // menu des langues : souris, doigt et clavier
+  const b=$('langue'),m=$('langues'),noms=Object.entries(LANGUES);let i=0,frappe='',minuterie;
+  m.append(...noms.map(([k,v])=>{const o=document.createElement('li');o.id='l-'+k;o.dataset.l=k;o.lang=k;o.setAttribute('role','option');o.textContent=v.nom;return o}));
+  const viser=(n,suivre=true)=>{m.children[i].classList.remove('vise');i=(n+noms.length)%noms.length;const o=m.children[i];o.classList.add('vise');m.setAttribute('aria-activedescendant',o.id);if(suivre)o.scrollIntoView({block:'nearest'})};
+  const ouvrir=()=>{m.hidden=false;b.setAttribute('aria-expanded',true);m.focus({preventScroll:true});viser(noms.findIndex(([k])=>k===langue))};
+  const fermer=retour=>{if(m.hidden)return;m.hidden=true;b.setAttribute('aria-expanded',false);if(retour)b.focus({preventScroll:true})};
+  const choisir=()=>{const l=noms[i][0];fermer(true);changerLangue(l)};
+  b.onclick=()=>m.hidden?ouvrir():fermer(true);
+  b.onkeydown=e=>{if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();ouvrir()}};
+  m.onpointermove=e=>{const o=e.target.closest('li');if(o&&!o.classList.contains('vise'))viser([...m.children].indexOf(o),false)};
+  m.onclick=e=>{const o=e.target.closest('li');if(o){viser([...m.children].indexOf(o),false);choisir()}};
+  m.onkeydown=e=>{const k=e.key;if(k==='Tab'){fermer(true);return}
+    if(k==='ArrowDown')viser(i+1);else if(k==='ArrowUp')viser(i-1);else if(k==='Home')viser(0);else if(k==='End')viser(noms.length-1);else if(k==='Enter'||k===' ')choisir();else if(k==='Escape')fermer(true);
+    else if(k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){clearTimeout(minuterie);minuterie=setTimeout(()=>frappe='',700);frappe+=k.toLowerCase();const n=noms.findIndex(([,v])=>v.nom.toLowerCase().startsWith(frappe));if(n>=0)viser(n)}else return;e.preventDefault()};
+  document.addEventListener('pointerdown',e=>{if(!e.target.closest('.langue'))fermer()});
+}
 
 $('pseudo').addEventListener('input',()=>{tour++;$('actions').hidden=true;$('fil2').classList.remove('on');$('etat').textContent='';$('texte').hidden=false;$('creer').disabled=false;if(nomCree||$('fond').dataset.venu){animer();nomCree=''}apercu()});
 async function creer(discret){const n=propre($('pseudo').value);if(!n){$('etat').textContent=L().vide;return}
