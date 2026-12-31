@@ -23,7 +23,8 @@
 html{background:var(--nuit)}
 body{margin:0;min-height:100vh;min-height:100dvh;color:var(--creme);font:17px/1.5 Bahnschrift,"DIN Alternate",Roboto,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:28px 20px 36px;overflow-x:clip;
   background:radial-gradient(70% 55% at 88% 12%,#0e3c6b88,transparent 70%),radial-gradient(70% 60% at 8% 30%,#5a176688,transparent 70%),linear-gradient(#090620,#160b36 70%,#0d0726)}
-#ciel{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#ciel,#fete{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#fete{z-index:4}
 main{position:relative;width:min(880px,100%)}
 #fils{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
 #fils path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.5,0,.2,1)}
@@ -101,7 +102,8 @@ svg.i{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-wi
 figure{margin:0}
 figcaption{color:var(--doux);font-size:15px;margin-bottom:8px}
 .msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;padding:16px;border-radius:16px;background:#2b2d31;color:#dbdee1;font:14px/1.45 "gg sans","Noto Sans","Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
-#avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:#2b0418;font-weight:700;font-size:19px}
+#avatar svg{display:block;width:100%;height:100%;font-family:Bahnschrift,"DIN Alternate",Roboto,Arial,sans-serif}
+#avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:#0d0728;color:#2b0418;font-weight:700;font-size:19px;overflow:hidden}
 .msg strong{color:#f2f3f5}.msg i{font-style:normal;color:#a3a8b0;font-size:12px;margin-inline-start:6px}.msg u{text-decoration:none;color:#4db5ff}
 .msg canvas{display:block;width:100%;max-width:236px;height:auto;aspect-ratio:4/3;border-radius:8px;margin-top:6px}
 footer{margin-top:30px;font-size:14px;color:#aca1d2;text-align:center;text-wrap:balance}
@@ -115,7 +117,7 @@ footer{margin-top:30px;font-size:14px;color:#aca1d2;text-align:center;text-wrap:
 </style>
 </head>
 <body>
-<canvas id="ciel" aria-hidden="true"></canvas>
+<canvas id="ciel" aria-hidden="true"></canvas><canvas id="fete" aria-hidden="true"></canvas>
 <main>
   <div class="langue"><button type="button" id="langue" aria-haspopup="listbox" aria-expanded="false" aria-controls="langues"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3"/></svg><span id="langueNom">Français</span><svg class="i fleche" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><ul id="langues" role="listbox" tabindex="-1" hidden></ul></div>
   <svg id="fils" aria-hidden="true"><g id="fil1"><path class="halo" pathLength="1"/><path class="trait" pathLength="1"/><circle r="5.5"/></g><g id="fil2"><path class="halo" pathLength="1"/><path class="trait" pathLength="1"/><circle r="5.5"/></g></svg>
@@ -194,22 +196,28 @@ fetch(`${CPT}/get/${ESPACE}/cartes`,{referrerPolicy:'no-referrer'}).then(x=>x.ok
 
 /* Ciel : étoiles et feux d'artifice discrets derrière la page */
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const ciel=(()=>{const cv=$('ciel'),c=cv.getContext('2d');let w,h,k,etoiles=[],feux=[],prochain=900,avant=0,tourne=false;
+const ciel=(()=>{const cv=$('ciel'),fond=cv.getContext('2d'),cv2=$('fete'),avantPlan=cv2.getContext('2d');let sale=false,w,h,k,etoiles=[],feux=[],prochain=900,avant=0,tourne=false;
   const TEINTES=['255,95,163','255,217,138','90,200,225','160,120,255'];
-  const taille=()=>{k=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;cv.width=w*k;cv.height=h*k;etoiles=Array.from({length:Math.round(w*h/9000)},()=>[Math.random()*w,Math.random()*h,.4+Math.random()*1.1,Math.random()*6]);if(calme)dessiner(0)};
-  const feu=(x,y,r,n,al,t)=>feux.push({x,y,r,al,t:0,v:t||1.7,c:TEINTES[Math.random()*4|0],p:Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2+Math.random()*.2,q=.35+Math.random()*.65;return[Math.cos(a)*q,Math.sin(a)*q]})});
+  const taille=()=>{k=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;cv.width=cv2.width=w*k;cv.height=cv2.height=h*k;etoiles=Array.from({length:Math.round(w*h/9000)},()=>[Math.random()*w,Math.random()*h,.4+Math.random()*1.1,Math.random()*6]);if(calme)dessiner(0)};
+  const feu=(x,y,r,n,al,t,devant)=>feux.push({x,y,r,al,devant,t:0,v:t||1.7,c:TEINTES[Math.random()*4|0],p:Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2+Math.random()*.2,q=.35+Math.random()*.65;return[Math.cos(a)*q,Math.sin(a)*q]})});
   const pos=(f,p,t)=>{const e=1-Math.exp(-3*t/f.v*1.4);return[f.x+p[0]*f.r*e,f.y+p[1]*f.r*e+26*t*t]};
-  function dessiner(dt){c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,h);for(const s of etoiles){s[3]+=dt*1.6;c.fillStyle=`rgba(255,240,220,${.32+.22*Math.sin(s[3])})`;c.fillRect(s[0],s[1],s[2],s[2])}
-    c.globalCompositeOperation='lighter';c.lineCap='round';
-    for(const f of feux){f.t+=dt;const u=f.t/f.v;if(u>=1)continue;const a=f.al*Math.pow(1-u,1.2);c.strokeStyle=`rgba(${f.c},${a})`;c.lineWidth=1.6;c.beginPath();for(const p of f.p){const q=pos(f,p,Math.max(0,f.t-.22)),z=pos(f,p,f.t);c.moveTo(q[0],q[1]);c.lineTo(z[0],z[1])}c.stroke();
+  // place libre : le feu entier (retombée comprise) doit tenir hors de la carte, du champ, du bouton et de l'aperçu
+  function placeLibre(){const murs=[...document.querySelectorAll('#carte,#f,#discord,.msg')].map(e=>e.getBoundingClientRect()).filter(b=>b.width);let mieux=null;
+    for(let i=0;i<40;i++){const x=Math.random()*w,y=(.05+Math.random()*.8)*h;let d=150;
+      for(const b of murs){const dx=Math.max(b.left-x,x-b.right,0),dy=Math.max(b.top-y-45,y-b.bottom,0);d=Math.min(d,Math.hypot(dx,dy)-6)}
+      const visible=Math.min(d,Math.min(x,w-x)+d*.5,y+d*.5);if(visible>=34&&(!mieux||visible*(.5+Math.random())>mieux.note))mieux={x,y,r:Math.min(d,75+Math.random()*75),note:visible}}
+    return mieux}
+  function dessiner(dt){let c=fond;for(const q of sale?[fond,avantPlan]:[fond]){q.setTransform(k,0,0,k,0,0);q.clearRect(0,0,w,h);q.globalCompositeOperation='source-over'}sale=false;for(const s of etoiles){s[3]+=dt*1.6;c.fillStyle=`rgba(255,240,220,${.32+.22*Math.sin(s[3])})`;c.fillRect(s[0],s[1],s[2],s[2])}
+    fond.globalCompositeOperation='lighter';fond.lineCap='round';
+    for(const f of feux){c=f.devant?avantPlan:fond;if(f.devant&&!sale){sale=true;c.setTransform(k,0,0,k,0,0);c.globalCompositeOperation='lighter';c.lineCap='round'}f.t+=dt;const u=f.t/f.v;if(u>=1)continue;const a=f.al*Math.pow(1-u,1.2);c.strokeStyle=`rgba(${f.c},${a})`;c.lineWidth=1.6;c.beginPath();for(const p of f.p){const q=pos(f,p,Math.max(0,f.t-.22)),z=pos(f,p,f.t);c.moveTo(q[0],q[1]);c.lineTo(z[0],z[1])}c.stroke();
       c.fillStyle=`rgba(255,248,235,${a})`;for(const p of f.p){const z=pos(f,p,f.t);c.fillRect(z[0]-1,z[1]-1,2,2)}}
-    c.globalCompositeOperation='source-over';feux=feux.filter(f=>f.t<f.v)}
+    fond.globalCompositeOperation='source-over';feux=feux.filter(f=>f.t<f.v)}
   function boucle(n){if(document.hidden){tourne=false;return}const dt=Math.min(.05,(n-avant)/1000);avant=n;prochain-=dt*1000;
-    if(prochain<0){const cote=Math.random()<.5?Math.random()*.2:.8+Math.random()*.2;feu(cote*w,(.08+Math.random()*.5)*h,70+Math.random()*80,44,.42);prochain=1500+Math.random()*1900}
+    if(prochain<0){const q=placeLibre();if(q)feu(q.x,q.y,q.r,q.r<60?30:44,.42);prochain=1500+Math.random()*1900}
     dessiner(dt);requestAnimationFrame(boucle)}
   const lancer=()=>{if(!calme&&!tourne&&!document.hidden){tourne=true;avant=performance.now();requestAnimationFrame(boucle)}};
   addEventListener('resize',taille);document.addEventListener('visibilitychange',lancer);taille();lancer();
-  return{fete(el){if(calme)return;const r=el.getBoundingClientRect();for(const x of[.08,.5,.92])feu(r.left+r.width*x,r.top+r.height/2,130+Math.random()*50,46,.95,1.3)}}})();
+  return{fete(el){if(calme)return;const r=el.getBoundingClientRect();for(const x of[.08,.5,.92])feu(r.left+r.width*x,r.top+r.height/2,130+Math.random()*50,46,.95,1.3,true)}}})();
 
 /* Le fil néon : sort de la carte, entre dans le champ, puis rejoint le bouton Discord */
 function fils(){const M=document.querySelector('main').getBoundingClientRect(),b=i=>{const r=$(i).getBoundingClientRect();return{g:r.left-M.left,d:r.right-M.left,h:r.top-M.top,m:r.top-M.top+r.height/2,H:r.height}};
@@ -228,7 +236,13 @@ const lien=()=>`${SITE}${langue==='fr'?'':langue+'/'}#${encodeURIComponent(nomCr
 const tactile=matchMedia('(pointer:coarse)').matches&&!!navigator.share;
 const animer=()=>{$('fond').src='fond.jpg?v=3';$('texte').hidden=false;delete $('fond').dataset.venu};
 const accueillir=()=>{if(!venu)return;const moi=tour,l=langue;monGif(venu,()=>{}).then(b=>{if(moi!==tour||l!==langue)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('fond').src=url;$('texte').hidden=true;$('fond').dataset.venu=1}).catch(()=>{})};
-function remplirApercu(){const n=nomCree;for(const x of document.querySelectorAll('.nom'))x.textContent=n;$('avatar').textContent=[...n][0].toUpperCase();$('adresse').textContent=decodeURIComponent(lien().slice(8));$('heure').textContent=new Date().toLocaleTimeString(langue,{hour:'2-digit',minute:'2-digit'});
+// avatar de l'aperçu : un feu d'artifice néon dont les couleurs et la forme dépendent du pseudo
+function dessinerAvatar(n){let g=2166136261;for(const c of n)g=Math.imul(g^c.codePointAt(0),16777619)>>>0;const hasard=()=>(g=Math.imul(g^g>>>15,2246822519)+0x9e3779b9>>>0)/4294967296;hasard();
+  const[a,b]=[['#ff5fa3','#ffd98a'],['#5ac8e1','#a078ff'],['#ffd98a','#ff7a59'],['#a078ff','#ff5fa3'],['#7ef0c1','#5ac8e1'],['#ff7a59','#ff5fa3']][hasard()*6|0],nb=14+(hasard()*5|0),tourne=hasard()*6.28;let raies='',points='';
+  for(let i=0;i<nb;i++){const t=tourne+i/nb*6.283,l=29+hasard()*9,x=Math.cos(t),y=Math.sin(t),p=v=>(40+v).toFixed(1);raies+=`M${p(x*23)} ${p(y*23)}L${p(x*l)} ${p(y*l)}`;points+=`<circle cx="${p(x*l)}" cy="${p(y*l)}" r="1.5"/>`}
+  const lettre=(n.match(/[\p{L}\p{N}]/u)||[[...n][0]])[0].toUpperCase().replace(/[&<>]/g,'');
+  $('avatar').innerHTML=`<svg viewBox="0 0 80 80" aria-hidden="true"><defs><radialGradient id="av1"><stop offset="0" stop-color="${a}" stop-opacity=".5"/><stop offset=".5" stop-color="#2a1560"/><stop offset="1" stop-color="#0d0728"/></radialGradient><linearGradient id="av2" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="80" y2="80"><stop stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><circle cx="40" cy="40" r="40" fill="url(#av1)"/><path d="${raies}" stroke="url(#av2)" stroke-width="2.2" stroke-linecap="round"/><g fill="#fff3dc">${points}</g><circle cx="40" cy="40" r="38" fill="none" stroke="url(#av2)" stroke-width="3.5"/><text x="40" y="40" dy=".36em" text-anchor="middle" font-size="42" font-weight="700" fill="#fff8ea" stroke="#0d0728" stroke-width="5" paint-order="stroke">${lettre}</text></svg>`}
+function remplirApercu(){const n=nomCree;for(const x of document.querySelectorAll('.nom'))x.textContent=n;dessinerAvatar(n);$('adresse').textContent=decodeURIComponent(lien().slice(8));$('heure').textContent=new Date().toLocaleTimeString(langue,{hour:'2-digit',minute:'2-digit'});
   const a=document.createElement('u');a.textContent=L().an;$('ligne1').replaceChildren('🎆 ',a,L().sep,...decoupe(n).map(([s,c])=>{if(s!==n)return s;const b=document.createElement('strong');b.textContent=n;return b}));mini(n).catch(()=>{})}
 function traduire(){const T=L();document.documentElement.lang=langue;document.documentElement.dir=T.rtl?'rtl':'ltr';document.title=`${T.an} · Lily`;
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[e.dataset.t];if(tactile)$('lien').lastElementChild.textContent=T.ailleurs;
