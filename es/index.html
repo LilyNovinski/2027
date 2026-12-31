@@ -157,7 +157,7 @@ const propre=s=>Array.from(s.normalize('NFC').replace(/[^\p{L}\p{N}\p{M}\p{Exten
 /* Langue : choix gardé, sinon celle du navigateur */
 let langue=(()=>{let l;try{l=localStorage.getItem('2027-langue')}catch{}if(LANGUES[l])return l;for(const n of navigator.languages||[]){const c=n.slice(0,2).toLowerCase();if(LANGUES[c])return c;if(c==='iw')return'he'}return LANGUES[document.documentElement.lang]?document.documentElement.lang:'en'})();
 const L=()=>LANGUES[langue], calques={}, image=src=>{const i=new Image();i.src=src;return i.decode().then(()=>i)};
-const calque=n=>calques[n]||=image(`textes/${n}.webp?v=3`).catch(e=>{delete calques[n];throw e});
+const calque=n=>calques[n]||=image(`textes/${n}.webp?v=5`).catch(e=>{delete calques[n];throw e});
 let miniFond;
 
 /* Le pseudo, dessiné par-dessus la carte */
@@ -173,7 +173,7 @@ function ecrire(c,nom,k,textes){ // carte large : repère 1200 × 600
   if(textes)c.drawImage(textes,0,0,1200*k,600*k);
   poser(c,k,decoupe(nom),796,415,36,680,'600');poser(c,k,[[nom,'#fff4de']],552,541,21,112,'600');
 }
-async function mini(nom){const l=langue;if(!serveurOk){const g=await image(`gif/${l}.gif?v=4`);if(l===langue)$('mini').getContext('2d').drawImage(g,0,0,640,480);return}const[f,t]=await Promise.all([miniFond||=image('mini.jpg?v=4'),calque('h-'+l)]);if(l!==langue)return;const c=$('mini').getContext('2d');c.drawImage(f,0,0,640,480);c.drawImage(t,0,0,640,480);poser(c,640/1200,[[nom,'#ffd98a']],862,L().rtl?632:568,56,580,'700')}
+async function mini(nom){const l=langue;if(!serveurOk){const g=await image(`gif/${l}.gif?v=5`);if(l===langue)$('mini').getContext('2d').drawImage(g,0,0,640,480);return}const[f,t]=await Promise.all([miniFond||=image('mini.jpg?v=5'),calque('h-'+l)]);if(l!==langue)return;const c=$('mini').getContext('2d');c.drawImage(f,0,0,640,480);c.drawImage(t,0,0,640,480);poser(c,640/1200,[[nom,'#ffd98a']],862,L().rtl?632:568,56,580,'700');poser(c,640/1200,[[nom,'#fff4de']],585,757,31,136,'600')}
 
 let base;
 const charger=()=>base||=fetch('fond.gif?v=4').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>lireGif(new Uint8Array(b))).catch(e=>{base=null;throw e});
@@ -182,7 +182,7 @@ async function monGif(nom,avance){const[G,t]=await Promise.all([charger(),calque
 
 /* GIF Discord au nom de la personne : fabriqué par le petit serveur. S'il ne répond pas, GIF commun de la même langue. */
 const SERVEUR='https://chaine-lily.chaine-lily.workers.dev';let serveurOk=false;
-const gifPerso=n=>`${SERVEUR}/g2/${langue}/${encodeURIComponent(n).replace(/'/g,'%27')}.gif`;
+const gifPerso=n=>`${SERVEUR}/g3/${langue}/${encodeURIComponent(n).replace(/'/g,'%27')}.gif`;
 const verifier=n=>SERVEUR?Promise.race([fetch(gifPerso(n),{method:'HEAD',referrerPolicy:'no-referrer'}).then(x=>x.ok&&!x.redirected),new Promise(r=>setTimeout(r,2500,false))]).catch(()=>false):Promise.resolve(false);
 const gifDiscord=()=>serveurOk?gifPerso(nomCree):`${SITE}gif/${langue}.gif`;
 
