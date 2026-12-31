@@ -2,19 +2,23 @@
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>Suivi de la chaîne 2027</title>
 <style>
-body{margin:0;min-height:100vh;background:#0b0826;color:#fff3dc;font:18px/1.4 Bahnschrift,"DIN Alternate",Roboto,system-ui,sans-serif;display:grid;place-items:center;padding:24px;box-sizing:border-box}
-main{width:min(560px,100%)}h1{font-size:26px;margin:0 0 22px}
-.gros{font-size:clamp(76px,22vw,140px);line-height:1;font-weight:700;color:#ffd98a;font-variant-numeric:tabular-nums}
-p{margin:6px 0 0}.reste{margin-top:26px;color:#c9bfe6}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;color:#fff3dc;font:18px/1.4 Bahnschrift,"DIN Alternate",Roboto,system-ui,sans-serif;display:grid;place-items:center;padding:24px;text-align:center;
+  background:radial-gradient(70% 55% at 88% 12%,#0e3c6b88,transparent 70%),radial-gradient(70% 60% at 8% 30%,#5a176688,transparent 70%),linear-gradient(#090620,#160b36 70%,#0d0726)}
+main{width:min(620px,100%)}h1{font-size:26px;margin:0 0 18px;font-weight:600}
+.gros{font-size:clamp(110px,34vw,230px);line-height:.95;font-weight:700;font-variant-numeric:tabular-nums;color:#ffd98a;text-shadow:0 0 60px #ff9a4a66}
+#mot{font-size:22px;margin:8px 0 0}
+.barre{height:6px;border-radius:9px;background:#ffffff1a;margin:36px 0 14px;overflow:hidden}.barre i{display:block;height:100%;width:0;border-radius:inherit;background:#ff5fa3;box-shadow:0 0 16px #ff5fa3;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.reste{margin:0;color:#c6bce6}#maj{margin-top:26px;font-size:15px;color:#aca1d2}
 </style></head><body><main>
 <h1>La chaîne de Lily, en direct</h1>
 <div class="gros" id="cartes">…</div><p id="mot">personnes ont fait leur carte</p>
-<p class="reste" id="visites"></p><p class="reste" id="maj"></p>
+<div class="barre"><i id="part"></i></div><p class="reste" id="visites"></p><p class="reste" id="maj"></p>
 </main><script>
 const B='https://abacus.jasoncameron.dev/get/'+(location.hostname==='lilynovinski.github.io'?'chaine-2027-q7v4':'chaine-2027-test')+'/';
 const lire=async k=>{const r=await fetch(B+k,{cache:'no-store',referrerPolicy:'no-referrer'});if(r.status===404)return 0;if(!r.ok)throw 0;return(await r.json()).value};
 async function maj(){try{const[c,v]=await Promise.all([lire('cartes'),lire('visites')]),f=n=>n.toLocaleString('fr-FR');
-cartes.textContent=f(c);mot.textContent=c>1?'personnes ont fait leur carte':'personne a fait sa carte';visites.textContent=`${f(v)} ${v>1?'personnes ont':'personne a'} ouvert la page`+(v?`, donc ${Math.min(100,Math.round(c/v*100))} % de cartes faites.`:'.');
+cartes.textContent=f(c);part.style.width=(v?Math.min(100,c/v*100):0)+'%';mot.textContent=c>1?'personnes ont fait leur carte':'personne a fait sa carte';visites.textContent=`${f(v)} ${v>1?'personnes ont':'personne a'} ouvert la page`+(v?`, donc ${Math.min(100,Math.round(c/v*100))} % de cartes faites.`:'.');
 document.getElementById('maj').textContent='Mis à jour à '+new Date().toLocaleTimeString('fr-FR')}catch{document.getElementById('maj').textContent='Le compteur ne répond pas, nouvel essai dans 20 secondes.'}}
 maj();setInterval(maj,20000);
 </script></body></html>
