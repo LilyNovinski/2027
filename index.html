@@ -106,7 +106,7 @@ footer{margin-top:30px;font-size:14px;color:#aca1d2;text-align:center;text-wrap:
   <header>
     <h1 id="titre">Entre dans la chaîne de Lily</h1>
     <p class="intro" data-t="intro">Mets ton pseudo, puis envoie-la partout : la carte part avec.</p>
-    <p id="total" hidden></p>
+    <p id="total" style="visibility:hidden">&nbsp;</p>
   </header>
   <div class="scene"><div class="lueur"></div><div class="carte" id="carte"><div class="vue"><img id="fond" src="fond.jpg?v=3" alt="2027, Lily"><canvas id="texte" width="1200" height="600"></canvas></div></div></div>
   <form id="f"><input id="pseudo" aria-label="Ton pseudo" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Ton pseudo" required><button class="fort" id="creer" data-t="creer">Créer ma carte</button></form>
@@ -129,7 +129,7 @@ footer{margin-top:30px;font-size:14px;color:#aca1d2;text-align:center;text-wrap:
   </section>
   <footer data-t="pied">Ton pseudo n'est enregistré nulle part. On compte juste les visites et les cartes, sans savoir qui les fait. Lily sur Discord : @lilynovinski</footer>
 </main>
-<script src="langues.js?v=3"></script>
+<script src="langues.js?v=4"></script>
 <script src="gif.js?v=3"></script>
 <script>
 const $=i=>document.getElementById(i), SITE='https://lilynovinski.github.io/2027/';
@@ -170,11 +170,11 @@ const gifDiscord=()=>serveurOk?gifPerso(nomCree):`${SITE}gif/${langue}.gif`;
 
 /* Compteur anonyme : +1 par appareil, rien d'autre n'est envoyé */
 const enLigne=location.hostname==='lilynovinski.github.io',CPT='https://abacus.jasoncameron.dev',ESPACE=enLigne?'chaine-2027-q7v4':'chaine-2027-test';
-let dernier=0;const total=n=>{if(n>=10){dernier=n;$('total').textContent=L().total.replace('{n}',n.toLocaleString(langue));$('total').hidden=false}};
+let dernier=-1;const total=n=>{dernier=n;$('total').textContent=n>=10?L().total.replace('{n}',n.toLocaleString(langue)):L().prems;$('total').style.visibility='visible'};
 async function compter(cle){try{const m='2027-'+cle;if(localStorage.getItem(m))return;localStorage.setItem(m,'1');
   const x=await fetch(`${CPT}/hit/${ESPACE}/${cle}`,{referrerPolicy:'no-referrer'});if(!x.ok){localStorage.removeItem(m);return}return(await x.json()).value}catch{}}
 compter('visites');
-fetch(`${CPT}/get/${ESPACE}/cartes`,{referrerPolicy:'no-referrer'}).then(x=>x.ok?x.json():null).then(v=>v&&total(v.value)).catch(()=>{});
+fetch(`${CPT}/get/${ESPACE}/cartes`,{referrerPolicy:'no-referrer'}).then(x=>x.ok?x.json():null).then(v=>total(v?v.value:0)).catch(()=>total(0));
 
 /* Ciel : étoiles et feux d'artifice discrets derrière la page */
 const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -218,7 +218,7 @@ function traduire(){const T=L();document.documentElement.lang=langue;document.do
   for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[e.dataset.t];if(tactile)$('lien').lastElementChild.textContent=T.ailleurs;
   if(venu){const b=document.createElement('b');b.textContent=venu;$('titre').replaceChildren(...T.passe.split(/(\{n\})/).filter(Boolean).map(s=>s==='{n}'?b:s),(T.rtl?'. ':'. ')+T.tour)}else $('titre').textContent=T.h1;
   $('pseudo').placeholder=T.champ;$('pseudo').setAttribute('aria-label',T.champ);$('langue').setAttribute('aria-label',T.langue);$('manuel').setAttribute('aria-label',T.apercu);
-  document.querySelectorAll('#doigt input').forEach((b,i)=>b.setAttribute('aria-label',T.tons[i]));$('suite').textContent='';$('manuel').hidden=true;if(dernier)total(dernier);apercu()}
+  document.querySelectorAll('#doigt input').forEach((b,i)=>b.setAttribute('aria-label',T.tons[i]));$('suite').textContent='';$('manuel').hidden=true;if(dernier>=0)total(dernier);apercu()}
 $('langue').append(...Object.entries(LANGUES).map(([k,v])=>new Option(v.nom,k)));$('langue').value=langue;
 $('langue').onchange=()=>{langue=$('langue').value;try{localStorage.setItem('2027-langue',langue)}catch{}const refaire=!!nomCree;traduire();$('discord').classList.remove('fait');animer();if(refaire)creer(true);else{tour++;$('creer').disabled=false;$('etat').textContent='';accueillir()}requestAnimationFrame(fils)};
 
@@ -235,6 +235,8 @@ async function creer(discret){const n=propre($('pseudo').value);if(!n){$('etat')
   finally{if(moi===tour)$('creer').disabled=false}}
 $('f').addEventListener('submit',e=>{e.preventDefault();creer()});
 
+// copie : méthode moderne, sinon l'ancienne, sinon le texte s'affiche déjà sélectionné. « Copié » seulement si c'est vrai.
+const ancienne=t=>{const z=document.createElement('textarea');z.value=t;z.readOnly=true;z.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.append(z);z.focus({preventScroll:true});z.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch{}z.remove();return ok};
 const copier=async(t,ok)=>{let fait=false;$('manuel').hidden=true;
   try{await Promise.race([navigator.clipboard.writeText(t),new Promise((_,non)=>setTimeout(non,1500))]);fait=true}catch{fait=ancienne(t)}
   if(fait)$('suite').textContent=ok;else{$('suite').textContent=L().manuel;$('manuel').hidden=false;$('manuel').value=t;$('manuel').focus();$('manuel').select()}
