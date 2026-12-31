@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Suivi de la chaîne 2027</title>
+<style>
+body{margin:0;min-height:100vh;background:#0b0826;color:#fff3dc;font:18px/1.4 Bahnschrift,"DIN Alternate",Roboto,system-ui,sans-serif;display:grid;place-items:center;padding:24px;box-sizing:border-box}
+main{width:min(560px,100%)}h1{font-size:26px;margin:0 0 22px}
+.gros{font-size:clamp(76px,22vw,140px);line-height:1;font-weight:700;color:#ffd98a;font-variant-numeric:tabular-nums}
+p{margin:6px 0 0}.reste{margin-top:26px;color:#c9bfe6}
+</style></head><body><main>
+<h1>La chaîne de Lily, en direct</h1>
+<div class="gros" id="cartes">…</div><p id="mot">personnes ont fait leur carte</p>
+<p class="reste" id="visites"></p><p class="reste" id="maj"></p>
+</main><script>
+const B='https://abacus.jasoncameron.dev/get/'+(location.hostname==='lilynovinski.github.io'?'chaine-2027-q7v4':'chaine-2027-test')+'/';
+const lire=async k=>{const r=await fetch(B+k,{cache:'no-store',referrerPolicy:'no-referrer'});if(r.status===404)return 0;if(!r.ok)throw 0;return(await r.json()).value};
+async function maj(){try{const[c,v]=await Promise.all([lire('cartes'),lire('visites')]),f=n=>n.toLocaleString('fr-FR');
+cartes.textContent=f(c);mot.textContent=c>1?'personnes ont fait leur carte':'personne a fait sa carte';visites.textContent=`${f(v)} ${v>1?'personnes ont':'personne a'} ouvert la page`+(v?`, donc ${Math.min(100,Math.round(c/v*100))} % de cartes faites.`:'.');
+document.getElementById('maj').textContent='Mis à jour à '+new Date().toLocaleTimeString('fr-FR')}catch{document.getElementById('maj').textContent='Le compteur ne répond pas, nouvel essai dans 20 secondes.'}}
+maj();setInterval(maj,20000);
+</script></body></html>
