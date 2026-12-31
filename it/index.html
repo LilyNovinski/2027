@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buon anno 2027 · Lily</title>
+<meta name="description" content="Metti il tuo nome e mandala ovunque: la cartolina parte insieme.">
+<meta name="theme-color" content="#ff6fb0">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://lilynovinski.github.io/2027/it/">
+<meta property="og:site_name" content="Lily 2027">
+<meta property="og:title" content="Buon anno 2027! Tocca a te!">
+<meta property="og:description" content="Metti il tuo nome e mandala ovunque: la cartolina parte insieme.">
+<meta property="og:image" content="https://lilynovinski.github.io/2027/apercus/it.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="600">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--nuit:#090620;--panneau:#1a1040;--bord:#46347f;--creme:#fff3dc;--or:#ffd98a;--rose:#ff5fa3;--doux:#c6bce6}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{background:var(--nuit)}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--creme);font:17px/1.5 Bahnschrift,"DIN Alternate",Roboto,system-ui,sans-serif;display:grid;grid-template-columns:minmax(0,1fr);place-items:center;padding:28px 20px 36px;overflow-x:clip;
+  background:radial-gradient(70% 55% at 88% 12%,#0e3c6b88,transparent 70%),radial-gradient(70% 60% at 8% 30%,#5a176688,transparent 70%),linear-gradient(#090620,#160b36 70%,#0d0726)}
+#ciel{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;width:min(880px,100%)}
+#fils{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:1}
+#fils path{fill:none;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.5,0,.2,1)}
+#fils .halo{stroke:var(--rose);stroke-width:7;opacity:.45;filter:blur(5px)}
+#fils .trait{stroke:#ffd3e4;stroke-width:2.6}
+#fils .on path{stroke-dashoffset:0}
+#fils circle{fill:#fff6ec;opacity:0;transition:opacity .3s .7s;filter:drop-shadow(0 0 7px #ff9a78)}
+#fils .on circle{opacity:1}
+.langue{display:flex;align-items:center;gap:8px;width:max-content;margin:0 0 14px auto;padding-inline:14px 6px;border-radius:99px;background:#1a1040cc;color:var(--doux)}
+[dir=rtl] .langue{margin:0 auto 14px 0}
+.langue:hover{color:var(--creme);background:#281a5a}
+.langue select{font:inherit;font-size:16px;color:inherit;background:none;border:0;padding:9px 6px;cursor:pointer;outline-offset:2px}.langue option{color:#111;background:#fff}
+#actions{direction:ltr}[dir=rtl] #actions>*{direction:rtl}
+header{text-align:center;margin-bottom:22px}
+h1{font-size:clamp(28px,5.6vw,48px);line-height:1.08;margin:0;font-weight:700;text-wrap:balance;overflow-wrap:anywhere}
+h1 b{color:var(--or);font-weight:inherit}
+.intro{margin:8px 0 0;color:var(--doux);font-size:18px;text-wrap:balance}
+#total{display:inline-flex;align-items:center;gap:9px;margin:14px 0 0;padding:6px 15px;border-radius:99px;background:#ffd98a1c;color:var(--or);font-weight:600;font-variant-numeric:tabular-nums}
+#total::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or);animation:pouls 1.8s infinite}
+@keyframes pouls{50%{opacity:.35}}
+.scene{position:relative}
+.lueur{position:absolute;inset:4% -3% -7%;background:url(fond.jpg?v=3) center/cover;filter:blur(46px) saturate(1.3);opacity:.5}
+.carte{position:relative;aspect-ratio:2;border-radius:20px;overflow:hidden;background:var(--panneau);box-shadow:0 24px 60px -18px #000c}
+.vue{position:absolute;inset:0;transform:scale(1.03)}
+.vue img,.vue canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.vue canvas{pointer-events:none}
+.carte::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:3px;background:linear-gradient(120deg,#ff8df0,#ff6fb0 50%,#ff7a5c);-webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);pointer-events:none}
+form{position:relative;display:flex;gap:8px;margin:28px auto 0;max-width:640px;padding:7px;border-radius:20px;background:var(--panneau);border:2px solid var(--bord);transition:border-color .2s,box-shadow .2s}
+form:focus-within{border-color:var(--rose);box-shadow:0 0 0 4px #ff5fa32e,0 0 34px #ff5fa340}
+#pseudo{flex:1;min-width:0;font:inherit;font-size:22px;font-weight:600;padding:12px 16px;color:var(--creme);background:none;border:0;outline:0}
+#pseudo::placeholder{color:#a397cf;font-weight:400}
+button,.btn{font:inherit;font-weight:600;cursor:pointer;border:0;color:var(--creme);text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s,background .15s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+button:active,.btn:active{transform:scale(.97)}
+svg.i{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.fort{background:linear-gradient(#ff7db5,#ff4b97);color:#2b0418;border-radius:14px;box-shadow:inset 0 1px 0 #ffffff80,0 8px 24px -8px #ff4b97b0}
+.fort:hover{background:linear-gradient(#ff92c1,#ff5fa3)}
+#creer{padding:13px 24px;font-size:18px}
+#creer:disabled{cursor:default;opacity:.75}
+:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+#pseudo:focus-visible{outline:0}
+#etat{min-height:1.5em;margin:10px 0 0;color:var(--or);text-align:center}
+#actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:30px;align-items:start;margin-top:18px;animation:entre .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes entre{from{opacity:0;transform:translateY(18px)}}
+#discord{width:100%;padding:18px 20px;font-size:21px;border-radius:18px}
+#discord.fait{background:linear-gradient(#ffe6ae,#ffc95c);color:#372000;box-shadow:inset 0 1px 0 #fff9,0 8px 28px -8px #ffc95ca0}
+#suite{margin:10px 0 0;color:var(--doux);font-size:15px;text-align:center}
+#suite:empty{margin:0}
+#manuel{width:100%;margin-top:8px;padding:12px;font:15px/1.4 Arial,sans-serif;color:var(--creme);background:var(--panneau);border:2px solid var(--or);border-radius:12px;resize:none}
+#doigt{border:0;margin:0 0 18px;padding:0;display:flex;gap:6px}
+#doigt legend{padding:0;margin-bottom:8px;color:var(--doux);font-size:15px}
+#doigt label{position:relative;flex:1;max-width:62px}
+#doigt input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:100%;height:100%}
+#doigt span{display:grid;place-items:center;height:50px;font-size:25px;border-radius:14px;background:var(--panneau);border:2px solid transparent;transition:transform .15s,border-color .15s}
+#doigt label:hover span{background:#281a5a}
+#doigt :checked+span{border-color:var(--or);transform:translateY(-3px)}
+#doigt :focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+.autres{display:flex;gap:8px;margin-top:12px}
+.autres>*{flex:1;flex-direction:column;gap:5px;padding:12px 6px;font-size:15px;font-weight:400;line-height:1.2;text-align:center;color:var(--doux);background:none;border-radius:14px}
+.autres>*:hover{background:var(--panneau);color:var(--creme)}
+figure{margin:0}
+figcaption{color:var(--doux);font-size:15px;margin-bottom:8px}
+.msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;padding:16px;border-radius:16px;background:#2b2d31;color:#dbdee1;font:14px/1.45 "gg sans","Noto Sans","Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
+#avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:#2b0418;font-weight:700;font-size:19px}
+.msg strong{color:#f2f3f5}.msg i{font-style:normal;color:#a3a8b0;font-size:12px;margin-inline-start:6px}.msg u{text-decoration:none;color:#4db5ff}
+.msg canvas{display:block;width:100%;max-width:236px;height:auto;aspect-ratio:4/3;border-radius:8px;margin-top:6px}
+footer{margin-top:30px;font-size:14px;color:#aca1d2;text-align:center;text-wrap:balance}
+@media(max-width:700px){
+  body{padding:22px 16px 28px;place-items:start center}
+  .carte{border-radius:14px}.carte::after{padding:2px}.lueur{filter:blur(28px) saturate(1.3)}
+  form{margin-top:22px}#pseudo{font-size:20px;padding:11px 12px}#creer{padding:12px 15px;font-size:16px}
+  #actions{grid-template-columns:minmax(0,1fr);gap:22px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="ciel" aria-hidden="true"></canvas>
+<main>
+  <div class="langue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3"/></svg><select id="langue" aria-label="Langue"></select></div>
+  <svg id="fils" aria-hidden="true"><g id="fil1"><path class="halo" pathLength="1"/><path class="trait" pathLength="1"/><circle r="5.5"/></g><g id="fil2"><path class="halo" pathLength="1"/><path class="trait" pathLength="1"/><circle r="5.5"/></g></svg>
+  <header>
+    <h1 id="titre">Entre dans la chaîne de Lily</h1>
+    <p class="intro" data-t="intro">Mets ton pseudo, puis envoie-la partout : la carte part avec.</p>
+    <p id="total" hidden></p>
+  </header>
+  <div class="scene"><div class="lueur"></div><div class="carte" id="carte"><div class="vue"><img id="fond" src="fond.jpg?v=3" alt="2027, Lily"><canvas id="texte" width="1200" height="600"></canvas></div></div></div>
+  <form id="f"><input id="pseudo" aria-label="Ton pseudo" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Ton pseudo" required><button class="fort" id="creer" data-t="creer">Créer ma carte</button></form>
+  <p id="etat" role="status"></p>
+  <section id="actions" hidden>
+    <div>
+      <fieldset id="doigt"><legend data-t="doigt">Couleur du doigt dans le message</legend></fieldset>
+      <button class="fort" id="discord"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v1"/></svg><span data-t="copier">Copier pour Discord</span></button>
+      <p id="suite" role="status"></p>
+      <textarea id="manuel" rows="5" readonly hidden aria-label="Message à copier"></textarea>
+      <div class="autres">
+        <button id="lien"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg><span data-t="lien">Copier juste le lien</span></button>
+        <a class="btn" id="gif"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span data-t="gif">Télécharger mon GIF</span></a>
+        <button id="hd"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5.5-5 3.5 3 3-2.5 5 4"/></svg><span data-t="hd">Image HD</span></button>
+      </div>
+    </div>
+    <figure><figcaption data-t="apercu">Ce que tes potes verront</figcaption>
+      <div class="msg"><div id="avatar"></div><div><strong class="nom"></strong><i id="heure"></i><br><span id="ligne1"></span> <span id="main"></span><br>✨ <span data-t="fais">Fais ta carte ici :</span> <u id="adresse" dir="ltr"></u><canvas id="mini" width="640" height="480"></canvas></div></div>
+    </figure>
+  </section>
+  <footer data-t="pied">Ton pseudo n'est enregistré nulle part. On compte juste les visites et les cartes, sans savoir qui les fait. Lily sur Discord : @lilynovinski</footer>
+</main>
+<script src="langues.js?v=3"></script>
+<script src="gif.js?v=3"></script>
+<script>
+const $=i=>document.getElementById(i), SITE='https://lilynovinski.github.io/2027/';
+const FONT='Bahnschrift,"DIN Alternate",Roboto,system-ui,sans-serif';
+const propre=s=>Array.from(s.normalize('NFC').replace(/[^\p{L}\p{N}\p{M}\p{Extended_Pictographic}\u200d\ufe0f ._'’\-]/gu,'').replace(/\s+/g,' ').trim()).slice(0,20).join('');
+
+/* Langue : choix gardé, sinon celle du navigateur */
+let langue=(()=>{let l;try{l=localStorage.getItem('2027-langue')}catch{}if(LANGUES[l])return l;for(const n of navigator.languages||[]){const c=n.slice(0,2).toLowerCase();if(LANGUES[c])return c;if(c==='iw')return'he'}return LANGUES[document.documentElement.lang]?document.documentElement.lang:'en'})();
+const L=()=>LANGUES[langue], calques={}, image=src=>{const i=new Image();i.src=src;return i.decode().then(()=>i)};
+const calque=n=>calques[n]||=image(`textes/${n}.webp?v=3`).catch(e=>{delete calques[n];throw e});
+let miniFond;
+
+/* Le pseudo, dessiné par-dessus la carte */
+function poser(c,k,morceaux,x,y,taille,max,poids){
+  const rtl=!!L().rtl;c.save();c.scale(k,k);c.direction=rtl?'rtl':'ltr';c.textAlign='left';if(rtl)morceaux=[...morceaux].reverse();
+  let t=taille;const larg=()=>{c.font=`${poids} ${t}px ${FONT}`;return morceaux.reduce((n,m)=>n+c.measureText(m[0]).width,0)};
+  let w=larg();while(w>max&&t>9){t-=.5;w=larg()}let px=x-w/2;
+  for(const [s,col] of morceaux){c.fillStyle=col;c.shadowColor='rgba(8,4,28,.95)';c.shadowBlur=9*k;c.fillText(s,px,y);c.shadowBlur=3*k;c.fillText(s,px,y);px+=c.measureText(s).width}
+  c.restore();
+}
+const decoupe=nom=>L().passe.split(/(\{n\})/).filter(Boolean).map(s=>s==='{n}'?[nom,'#ffd98a']:[s,'#fff3dc']);
+function ecrire(c,nom,k,textes){ // carte large : repère 1200 × 600
+  if(textes)c.drawImage(textes,0,0,1200*k,600*k);
+  poser(c,k,decoupe(nom),796,415,36,680,'600');poser(c,k,[[nom,'#fff4de']],552,541,21,112,'600');
+}
+async function mini(nom){const l=langue;const[f,t]=await Promise.all([miniFond||=image('mini.jpg?v=3'),calque('h-'+l)]);if(l!==langue)return;const c=$('mini').getContext('2d');c.drawImage(f,0,0,640,480);c.drawImage(t,0,0,640,480);poser(c,640/1200,[[nom,'#ffd98a']],862,L().rtl?632:568,56,580,'700')}
+
+let base;
+const charger=()=>base||=fetch('fond.gif?v=3').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>lireGif(new Uint8Array(b))).catch(e=>{base=null;throw e});
+async function monGif(nom,avance){const[G,t]=await Promise.all([charger(),calque('w-'+langue)]),cv=document.createElement('canvas');cv.width=G.w;cv.height=G.h;const c=cv.getContext('2d',{willReadFrequently:true});c.imageSmoothingQuality='high';ecrire(c,nom,G.w/1200,t);
+  return new Blob([await fabriquer(G,c.getImageData(0,0,G.w,G.h).data,avance)],{type:'image/gif'})}
+
+/* GIF Discord au nom de la personne : fabriqué par le petit serveur. S'il ne répond pas, GIF commun de la même langue. */
+const SERVEUR='';let serveurOk=false;
+const gifPerso=n=>`${SERVEUR}/g/${langue}/${encodeURIComponent(n).replace(/'/g,'%27')}.gif`;
+const verifier=n=>{serveurOk=false;if(!SERVEUR)return;const u=gifPerso(n);fetch(u,{method:'HEAD',referrerPolicy:'no-referrer'}).then(x=>{if(x.ok&&u===gifPerso(nomCree))serveurOk=true}).catch(()=>{})};
+const gifDiscord=()=>serveurOk?gifPerso(nomCree):`${SITE}gif/${langue}.gif`;
+
+/* Compteur anonyme : +1 par appareil, rien d'autre n'est envoyé */
+const enLigne=location.hostname==='lilynovinski.github.io',CPT='https://abacus.jasoncameron.dev',ESPACE=enLigne?'chaine-2027-q7v4':'chaine-2027-test';
+let dernier=0;const total=n=>{if(n>=10){dernier=n;$('total').textContent=L().total.replace('{n}',n.toLocaleString(langue));$('total').hidden=false}};
+async function compter(cle){try{const m='2027-'+cle;if(localStorage.getItem(m))return;localStorage.setItem(m,'1');
+  const x=await fetch(`${CPT}/hit/${ESPACE}/${cle}`,{referrerPolicy:'no-referrer'});if(!x.ok){localStorage.removeItem(m);return}return(await x.json()).value}catch{}}
+compter('visites');
+fetch(`${CPT}/get/${ESPACE}/cartes`,{referrerPolicy:'no-referrer'}).then(x=>x.ok?x.json():null).then(v=>v&&total(v.value)).catch(()=>{});
+
+/* Ciel : étoiles et feux d'artifice discrets derrière la page */
+const calme=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const ciel=(()=>{const cv=$('ciel'),c=cv.getContext('2d');let w,h,k,etoiles=[],feux=[],prochain=900,avant=0,tourne=false;
+  const TEINTES=['255,95,163','255,217,138','90,200,225','160,120,255'];
+  const taille=()=>{k=Math.min(devicePixelRatio||1,1.5);w=innerWidth;h=innerHeight;cv.width=w*k;cv.height=h*k;etoiles=Array.from({length:Math.round(w*h/9000)},()=>[Math.random()*w,Math.random()*h,.4+Math.random()*1.1,Math.random()*6]);if(calme)dessiner(0)};
+  const feu=(x,y,r,n,al,t)=>feux.push({x,y,r,al,t:0,v:t||1.7,c:TEINTES[Math.random()*4|0],p:Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2+Math.random()*.2,q=.35+Math.random()*.65;return[Math.cos(a)*q,Math.sin(a)*q]})});
+  const pos=(f,p,t)=>{const e=1-Math.exp(-3*t/f.v*1.4);return[f.x+p[0]*f.r*e,f.y+p[1]*f.r*e+26*t*t]};
+  function dessiner(dt){c.setTransform(k,0,0,k,0,0);c.clearRect(0,0,w,h);for(const s of etoiles){s[3]+=dt*1.6;c.fillStyle=`rgba(255,240,220,${.32+.22*Math.sin(s[3])})`;c.fillRect(s[0],s[1],s[2],s[2])}
+    c.globalCompositeOperation='lighter';c.lineCap='round';
+    for(const f of feux){f.t+=dt;const u=f.t/f.v;if(u>=1)continue;const a=f.al*Math.pow(1-u,1.2);c.strokeStyle=`rgba(${f.c},${a})`;c.lineWidth=1.6;c.beginPath();for(const p of f.p){const q=pos(f,p,Math.max(0,f.t-.22)),z=pos(f,p,f.t);c.moveTo(q[0],q[1]);c.lineTo(z[0],z[1])}c.stroke();
+      c.fillStyle=`rgba(255,248,235,${a})`;for(const p of f.p){const z=pos(f,p,f.t);c.fillRect(z[0]-1,z[1]-1,2,2)}}
+    c.globalCompositeOperation='source-over';feux=feux.filter(f=>f.t<f.v)}
+  function boucle(n){if(document.hidden){tourne=false;return}const dt=Math.min(.05,(n-avant)/1000);avant=n;prochain-=dt*1000;
+    if(prochain<0){const cote=Math.random()<.5?Math.random()*.2:.8+Math.random()*.2;feu(cote*w,(.08+Math.random()*.5)*h,70+Math.random()*80,44,.42);prochain=1500+Math.random()*1900}
+    dessiner(dt);requestAnimationFrame(boucle)}
+  const lancer=()=>{if(!calme&&!tourne&&!document.hidden){tourne=true;avant=performance.now();requestAnimationFrame(boucle)}};
+  addEventListener('resize',taille);document.addEventListener('visibilitychange',lancer);taille();lancer();
+  return{fete(el){if(calme)return;const r=el.getBoundingClientRect();for(const x of[.08,.5,.92])feu(r.left+r.width*x,r.top+r.height/2,130+Math.random()*50,46,.95,1.3)}}})();
+
+/* Le fil néon : sort de la carte, entre dans le champ, puis rejoint le bouton Discord */
+function fils(){const M=document.querySelector('main').getBoundingClientRect(),b=i=>{const r=$(i).getBoundingClientRect();return{g:r.left-M.left,d:r.right-M.left,h:r.top-M.top,m:r.top-M.top+r.height/2,H:r.height}};
+  const C=b('carte'),F=b('f'),marge=Math.max(9,Math.min(64,M.left-6)),pose=(id,d,x,y)=>{for(const p of $(id).querySelectorAll('path'))p.setAttribute('d',d);const o=$(id).querySelector('circle');o.setAttribute('cx',x);o.setAttribute('cy',y)};
+  const y=C.h+C.H*.845,X=C.d+marge;pose('fil1',`M${C.d-1} ${y}C${X} ${y} ${X} ${F.m} ${C.d-10} ${F.m}L${F.d} ${F.m}`,F.d,F.m);
+  if(!$('actions').hidden){const D=b('discord'),G=-marge;pose('fil2',`M${F.g} ${F.m}L${10} ${F.m}C${G} ${F.m} ${G} ${D.m} ${D.g} ${D.m}`,D.g,D.m)}}
+new ResizeObserver(fils).observe(document.querySelector('main'));
+requestAnimationFrame(()=>requestAnimationFrame(()=>{fils();$('fil1').classList.add('on')}));
+
+/* Interface */
+const ctx=$('texte').getContext('2d');let url,fichier,nomCree='',tour=0;
+const venu=(()=>{try{return propre(decodeURIComponent(location.hash.slice(1)))}catch{return''}})();
+const apercu=async()=>{const l=langue,dessine=t=>{const n=propre($('pseudo').value)||venu||L().champ;ctx.clearRect(0,0,1200,600);ecrire(ctx,n,1,t)};try{const t=await calque('w-'+l);if(l===langue)dessine(t)}catch{dessine()}};
+const nomFichier=e=>`2027-lily-${nomCree.normalize('NFD').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'carte'}.${e}`;
+const lien=()=>`${SITE}${langue==='fr'?'':langue+'/'}#${encodeURIComponent(nomCree)}`, phrase=()=>`${L().an}${L().sep}🎆 ${L().passe.replace('{n}',nomCree)} ✨`;
+const tactile=matchMedia('(pointer:coarse)').matches&&!!navigator.share;
+const animer=()=>{$('fond').src='fond.jpg?v=3';$('texte').hidden=false;delete $('fond').dataset.venu};
+const accueillir=()=>{if(!venu)return;const moi=tour,l=langue;monGif(venu,()=>{}).then(b=>{if(moi!==tour||l!==langue)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('fond').src=url;$('texte').hidden=true;$('fond').dataset.venu=1}).catch(()=>{})};
+function remplirApercu(){const n=nomCree;for(const x of document.querySelectorAll('.nom'))x.textContent=n;$('avatar').textContent=[...n][0].toUpperCase();$('adresse').textContent=decodeURIComponent(lien().slice(8));$('heure').textContent=new Date().toLocaleTimeString(langue,{hour:'2-digit',minute:'2-digit'});
+  const a=document.createElement('u');a.textContent=L().an;$('ligne1').replaceChildren('🎆 ',a,L().sep,...decoupe(n).map(([s,c])=>{if(s!==n)return s;const b=document.createElement('strong');b.textContent=n;return b}));mini(n).catch(()=>{})}
+function traduire(){const T=L();document.documentElement.lang=langue;document.documentElement.dir=T.rtl?'rtl':'ltr';document.title=`${T.an} · Lily`;
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[e.dataset.t];if(tactile)$('lien').lastElementChild.textContent=T.ailleurs;
+  if(venu){const b=document.createElement('b');b.textContent=venu;$('titre').replaceChildren(...T.passe.split(/(\{n\})/).filter(Boolean).map(s=>s==='{n}'?b:s),(T.rtl?'. ':'. ')+T.tour)}else $('titre').textContent=T.h1;
+  $('pseudo').placeholder=T.champ;$('pseudo').setAttribute('aria-label',T.champ);$('langue').setAttribute('aria-label',T.langue);$('manuel').setAttribute('aria-label',T.apercu);
+  document.querySelectorAll('#doigt input').forEach((b,i)=>b.setAttribute('aria-label',T.tons[i]));$('suite').textContent='';$('manuel').hidden=true;if(dernier)total(dernier);apercu()}
+$('langue').append(...Object.entries(LANGUES).map(([k,v])=>new Option(v.nom,k)));$('langue').value=langue;
+$('langue').onchange=()=>{langue=$('langue').value;try{localStorage.setItem('2027-langue',langue)}catch{}const refaire=!!nomCree;traduire();$('discord').classList.remove('fait');animer();if(refaire)creer(true);else{tour++;$('creer').disabled=false;$('etat').textContent='';accueillir()}requestAnimationFrame(fils)};
+
+$('pseudo').addEventListener('input',()=>{tour++;$('actions').hidden=true;$('fil2').classList.remove('on');$('etat').textContent='';$('texte').hidden=false;$('creer').disabled=false;if(nomCree||$('fond').dataset.venu){animer();nomCree=''}apercu()});
+async function creer(discret){const n=propre($('pseudo').value);if(!n){$('etat').textContent=L().vide;return}
+  const moi=++tour;$('creer').disabled=true;$('etat').textContent=L().prep;
+  try{const b=await monGif(n,k=>{if(moi===tour)$('etat').textContent=`${L().prep} ${Math.round(k*100)} %`});if(moi!==tour)return;
+    compter('cartes').then(v=>v&&total(v));
+    nomCree=n;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);fichier=new File([b],nomFichier('gif'),{type:'image/gif'});
+    $('fond').src=url;$('texte').hidden=true;$('gif').href=url;$('gif').download=fichier.name;verifier(n);remplirApercu();
+    $('suite').textContent='';$('actions').hidden=false;$('etat').textContent=L().pret;if(discret){fils();return}
+    document.activeElement.blur?.();setTimeout(()=>{if(moi!==tour)return;fils();$('fil2').classList.add('on');if($('discord').getBoundingClientRect().bottom>innerHeight)$('discord').scrollIntoView({block:'end',behavior:calme?'auto':'smooth'})},600);ciel.fete($('carte'));
+  }catch(err){console.error(err);if(moi===tour)$('etat').textContent=L().erreur}
+  finally{if(moi===tour)$('creer').disabled=false}}
+$('f').addEventListener('submit',e=>{e.preventDefault();creer()});
+
+const copier=async(t,ok)=>{let fait=false;$('manuel').hidden=true;
+  try{await Promise.race([navigator.clipboard.writeText(t),new Promise((_,non)=>setTimeout(non,1500))]);fait=true}catch{fait=ancienne(t)}
+  if(fait)$('suite').textContent=ok;else{$('suite').textContent=L().manuel;$('manuel').hidden=false;$('manuel').value=t;$('manuel').focus();$('manuel').select()}
+  return fait};
+const TONS=['👇','👇🏻','👇🏼','👇🏽','👇🏾','👇🏿'];
+let doigt=0;try{doigt=+localStorage.getItem('2027-doigt')||0}catch{}if(!TONS[doigt])doigt=0;$('main').textContent=TONS[doigt];
+TONS.forEach((e,i)=>{const l=document.createElement('label'),b=document.createElement('input'),s=document.createElement('span');b.type='radio';b.name='doigt';b.checked=i===doigt;s.textContent=e;
+  b.onchange=()=>{doigt=i;$('main').textContent=e;try{localStorage.setItem('2027-doigt',i)}catch{}};l.append(b,s);$('doigt').append(l)});
+// un seul message : le GIF (lien caché derrière « Bonne année 2027 ») + le lien de la page (entre <> : pas de deuxième aperçu)
+const pourDiscord=avecGif=>{const T=L(),gras=`**${nomCree.replace(/[_*~`|\\]/g,'\\$&')}**`;return `🎆 ${avecGif?`[${T.an}](${gifDiscord()})`:T.an}${T.sep}${T.passe.replace('{n}',()=>gras)} ${TONS[doigt]}\n✨ ${T.fais} <${lien()}>`};
+let retour;
+$('discord').onclick=async()=>{if(!await copier(pourDiscord(true),L().colle))return;const s=$('discord').lastElementChild;s.textContent=L().copie;$('discord').classList.add('fait');ciel.fete($('discord'));clearTimeout(retour);retour=setTimeout(()=>{s.textContent=L().copier;$('discord').classList.remove('fait')},2400)};
+$('gif').addEventListener('click',()=>{copier(pourDiscord(false),L().gifok)});
+const copierLien=()=>copier(`${phrase()}\n${lien()}`,L().lienok);
+$('lien').onclick=()=>tactile?navigator.share({text:phrase(),url:lien()}).catch(e=>{if(e.name!=='AbortError')copierLien()}):copierLien();
+$('hd').onclick=async()=>{const[im,t]=await Promise.all([image('fond.jpg?v=3'),calque('w-'+langue)]),c=document.createElement('canvas');c.width=2400;c.height=1200;const x=c.getContext('2d');x.drawImage(im,0,0,2400,1200);ecrire(x,nomCree,2,t);
+  c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nomFichier('jpg');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)},'image/jpeg',.93)};
+traduire();document.fonts?.ready.then(apercu);accueillir();
+</script>
+</body>
+</html>

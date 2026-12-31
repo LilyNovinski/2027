@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Bonne année 2027 : la chaîne de Lily</title>
-<meta name="description" content="Mets ton pseudo sur la carte et fais tourner !">
+<title>Bonne année 2027 · Lily</title>
+<meta name="description" content="Mets ton pseudo, puis envoie-la partout : la carte part avec.">
 <meta name="theme-color" content="#ff6fb0">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://lilynovinski.github.io/2027/">
-<meta property="og:site_name" content="La chaîne de Lily">
-<meta property="og:title" content="Bonne année 2027 ! À toi d'entrer dans la chaîne">
-<meta property="og:description" content="Mets ton pseudo sur la carte et fais tourner !">
-<meta property="og:image" content="https://lilynovinski.github.io/2027/apercu.jpg?v=2">
+<meta property="og:site_name" content="Lily 2027">
+<meta property="og:title" content="Bonne année 2027 ! À ton tour !">
+<meta property="og:description" content="Mets ton pseudo, puis envoie-la partout : la carte part avec.">
+<meta property="og:image" content="https://lilynovinski.github.io/2027/apercus/fr.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
 <meta name="twitter:card" content="summary_large_image">
@@ -31,6 +31,11 @@ main{position:relative;width:min(880px,100%)}
 #fils .on path{stroke-dashoffset:0}
 #fils circle{fill:#fff6ec;opacity:0;transition:opacity .3s .7s;filter:drop-shadow(0 0 7px #ff9a78)}
 #fils .on circle{opacity:1}
+.langue{display:flex;align-items:center;gap:8px;width:max-content;margin:0 0 14px auto;padding-inline:14px 6px;border-radius:99px;background:#1a1040cc;color:var(--doux)}
+[dir=rtl] .langue{margin:0 auto 14px 0}
+.langue:hover{color:var(--creme);background:#281a5a}
+.langue select{font:inherit;font-size:16px;color:inherit;background:none;border:0;padding:9px 6px;cursor:pointer;outline-offset:2px}.langue option{color:#111;background:#fff}
+#actions{direction:ltr}[dir=rtl] #actions>*{direction:rtl}
 header{text-align:center;margin-bottom:22px}
 h1{font-size:clamp(28px,5.6vw,48px);line-height:1.08;margin:0;font-weight:700;text-wrap:balance;overflow-wrap:anywhere}
 h1 b{color:var(--or);font-weight:inherit}
@@ -39,7 +44,7 @@ h1 b{color:var(--or);font-weight:inherit}
 #total::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--or);box-shadow:0 0 10px var(--or);animation:pouls 1.8s infinite}
 @keyframes pouls{50%{opacity:.35}}
 .scene{position:relative}
-.lueur{position:absolute;inset:4% -3% -7%;background:url(carte.jpg?v=2) center/cover;filter:blur(46px) saturate(1.3);opacity:.5}
+.lueur{position:absolute;inset:4% -3% -7%;background:url(fond.jpg?v=3) center/cover;filter:blur(46px) saturate(1.3);opacity:.5}
 .carte{position:relative;aspect-ratio:2;border-radius:20px;overflow:hidden;background:var(--panneau);box-shadow:0 24px 60px -18px #000c}
 .vue{position:absolute;inset:0;transform:scale(1.03)}
 .vue img,.vue canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
@@ -81,8 +86,8 @@ figure{margin:0}
 figcaption{color:var(--doux);font-size:15px;margin-bottom:8px}
 .msg{display:grid;grid-template-columns:40px minmax(0,1fr);gap:0 14px;padding:16px;border-radius:16px;background:#2b2d31;color:#dbdee1;font:14px/1.45 "gg sans","Noto Sans","Helvetica Neue",Arial,sans-serif;overflow-wrap:anywhere}
 #avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--rose);color:#2b0418;font-weight:700;font-size:19px}
-.msg strong{color:#f2f3f5}.msg i{font-style:normal;color:#a3a8b0;font-size:12px;margin-left:6px}.msg u{text-decoration:none;color:#4db5ff}
-.msg img{display:block;width:100%;max-width:236px;height:auto;aspect-ratio:4/3;border-radius:8px;margin-top:6px}
+.msg strong{color:#f2f3f5}.msg i{font-style:normal;color:#a3a8b0;font-size:12px;margin-inline-start:6px}.msg u{text-decoration:none;color:#4db5ff}
+.msg canvas{display:block;width:100%;max-width:236px;height:auto;aspect-ratio:4/3;border-radius:8px;margin-top:6px}
 footer{margin-top:30px;font-size:14px;color:#aca1d2;text-align:center;text-wrap:balance}
 @media(max-width:700px){
   body{padding:22px 16px 28px;place-items:start center}
@@ -96,111 +101,76 @@ footer{margin-top:30px;font-size:14px;color:#aca1d2;text-align:center;text-wrap:
 <body>
 <canvas id="ciel" aria-hidden="true"></canvas>
 <main>
+  <div class="langue"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3.6 6 3.6 9s-.6 6-3.6 9c-3-3-3.6-6-3.6-9S9 6 12 3"/></svg><select id="langue" aria-label="Langue"></select></div>
   <svg id="fils" aria-hidden="true"><g id="fil1"><path class="halo" pathLength="1"/><path class="trait" pathLength="1"/><circle r="5.5"/></g><g id="fil2"><path class="halo" pathLength="1"/><path class="trait" pathLength="1"/><circle r="5.5"/></g></svg>
   <header>
     <h1 id="titre">Entre dans la chaîne de Lily</h1>
-    <p class="intro">Mets ton pseudo, puis <span style="white-space:nowrap">envoie-la</span> partout&nbsp;: la carte part avec.</p>
+    <p class="intro" data-t="intro">Mets ton pseudo, puis envoie-la partout : la carte part avec.</p>
     <p id="total" hidden></p>
   </header>
-  <div class="scene"><div class="lueur"></div><div class="carte" id="carte"><div class="vue"><img id="fond" src="carte.jpg?v=2" alt="Carte Bonne année 2027 signée Lily, avec des feux d'artifice"><canvas id="texte" width="1200" height="600"></canvas></div></div></div>
-  <form id="f"><input id="pseudo" aria-label="Ton pseudo" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Ton pseudo" required><button class="fort" id="creer">Créer ma carte</button></form>
+  <div class="scene"><div class="lueur"></div><div class="carte" id="carte"><div class="vue"><img id="fond" src="fond.jpg?v=3" alt="2027, Lily"><canvas id="texte" width="1200" height="600"></canvas></div></div></div>
+  <form id="f"><input id="pseudo" aria-label="Ton pseudo" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Ton pseudo" required><button class="fort" id="creer" data-t="creer">Créer ma carte</button></form>
   <p id="etat" role="status"></p>
   <section id="actions" hidden>
     <div>
-      <fieldset id="doigt"><legend>Couleur du doigt dans le message</legend></fieldset>
-      <button class="fort" id="discord"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v1"/></svg><span>Copier pour Discord</span></button>
+      <fieldset id="doigt"><legend data-t="doigt">Couleur du doigt dans le message</legend></fieldset>
+      <button class="fort" id="discord"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="3"/><path d="M5 15H4a1 1 0 0 1-1-1V5a2 2 0 0 1 2-2h9a1 1 0 0 1 1 1v1"/></svg><span data-t="copier">Copier pour Discord</span></button>
       <p id="suite" role="status"></p>
       <textarea id="manuel" rows="5" readonly hidden aria-label="Message à copier"></textarea>
       <div class="autres">
-        <button id="lien"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg><span>Copier juste le lien</span></button>
-        <a class="btn" id="gif"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span>Télécharger mon GIF</span></a>
-        <button id="hd"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5.5-5 3.5 3 3-2.5 5 4"/></svg><span>Image<br>HD</span></button>
+        <button id="lien"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4L12 5.6M14 10a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg><span data-t="lien">Copier juste le lien</span></button>
+        <a class="btn" id="gif"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 20h16"/></svg><span data-t="gif">Télécharger mon GIF</span></a>
+        <button id="hd"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m4 18 5.5-5 3.5 3 3-2.5 5 4"/></svg><span data-t="hd">Image HD</span></button>
       </div>
     </div>
-    <figure><figcaption>Ce que tes potes verront</figcaption>
-      <div class="msg"><div id="avatar"></div><div><strong class="nom"></strong><i id="heure"></i><br>🎆 <u>Bonne année 2027</u> ! <strong class="nom"></strong> te passe <span style="white-space:nowrap">l'étincelle <span id="main"></span></span><br>✨ Fais ta carte ici : <u id="adresse"></u><img src="mini.jpg" alt="" loading="lazy" width="640" height="480"></div></div>
+    <figure><figcaption data-t="apercu">Ce que tes potes verront</figcaption>
+      <div class="msg"><div id="avatar"></div><div><strong class="nom"></strong><i id="heure"></i><br><span id="ligne1"></span> <span id="main"></span><br>✨ <span data-t="fais">Fais ta carte ici :</span> <u id="adresse" dir="ltr"></u><canvas id="mini" width="640" height="480"></canvas></div></div>
     </figure>
   </section>
-  <footer>Ton pseudo n'est enregistré nulle part&nbsp;: la carte est fabriquée sur ton appareil. On compte juste les visites et les cartes, sans savoir qui les fait. Lily sur Discord&nbsp;: @lilynovinski</footer>
+  <footer data-t="pied">Ton pseudo n'est enregistré nulle part. On compte juste les visites et les cartes, sans savoir qui les fait. Lily sur Discord : @lilynovinski</footer>
 </main>
+<script src="langues.js?v=3"></script>
+<script src="gif.js?v=3"></script>
 <script>
 const $=i=>document.getElementById(i), SITE='https://lilynovinski.github.io/2027/';
 const FONT='Bahnschrift,"DIN Alternate",Roboto,system-ui,sans-serif';
 const propre=s=>Array.from(s.normalize('NFC').replace(/[^\p{L}\p{N}\p{M}\p{Extended_Pictographic}\u200d\ufe0f ._'’\-]/gu,'').replace(/\s+/g,' ').trim()).slice(0,20).join('');
 
-/* Le pseudo, dessiné par-dessus le fond (repère 1200 × 600) */
-function ecrire(c,nom,k){
-  c.save();c.scale(k,k);c.textBaseline='alphabetic';
-  const poser=(morceaux,x,y,taille,max,poids)=>{
-    let t=taille;const larg=()=>{c.font=`${poids} ${t}px ${FONT}`;return morceaux.reduce((n,m)=>n+c.measureText(m[0]).width,0)};
-    let w=larg();while(w>max&&t>9){t-=.5;w=larg()}
-    let px=x-w/2;c.textAlign='left';
-    for(const [s,col] of morceaux){c.fillStyle=col;c.shadowColor='rgba(8,4,28,.95)';c.shadowBlur=9*k;c.fillText(s,px,y);c.shadowBlur=3*k;c.fillText(s,px,y);px+=c.measureText(s).width}};
-  poser([[nom,'#ffd98a'],[" te passe l'étincelle",'#fff3dc']],796,415,36,660,'600');
-  poser([[nom,'#fff4de']],552,541,21,112,'600');
+/* Langue : choix gardé, sinon celle du navigateur */
+let langue=(()=>{let l;try{l=localStorage.getItem('2027-langue')}catch{}if(LANGUES[l])return l;for(const n of navigator.languages||[]){const c=n.slice(0,2).toLowerCase();if(LANGUES[c])return c;if(c==='iw')return'he'}return LANGUES[document.documentElement.lang]?document.documentElement.lang:'en'})();
+const L=()=>LANGUES[langue], calques={}, image=src=>{const i=new Image();i.src=src;return i.decode().then(()=>i)};
+const calque=n=>calques[n]||=image(`textes/${n}.webp?v=3`).catch(e=>{delete calques[n];throw e});
+let miniFond;
+
+/* Le pseudo, dessiné par-dessus la carte */
+function poser(c,k,morceaux,x,y,taille,max,poids){
+  const rtl=!!L().rtl;c.save();c.scale(k,k);c.direction=rtl?'rtl':'ltr';c.textAlign='left';if(rtl)morceaux=[...morceaux].reverse();
+  let t=taille;const larg=()=>{c.font=`${poids} ${t}px ${FONT}`;return morceaux.reduce((n,m)=>n+c.measureText(m[0]).width,0)};
+  let w=larg();while(w>max&&t>9){t-=.5;w=larg()}let px=x-w/2;
+  for(const [s,col] of morceaux){c.fillStyle=col;c.shadowColor='rgba(8,4,28,.95)';c.shadowBlur=9*k;c.fillText(s,px,y);c.shadowBlur=3*k;c.fillText(s,px,y);px+=c.measureText(s).width}
   c.restore();
 }
+const decoupe=nom=>L().passe.split(/(\{n\})/).filter(Boolean).map(s=>s==='{n}'?[nom,'#ffd98a']:[s,'#fff3dc']);
+function ecrire(c,nom,k,textes){ // carte large : repère 1200 × 600
+  if(textes)c.drawImage(textes,0,0,1200*k,600*k);
+  poser(c,k,decoupe(nom),796,415,36,680,'600');poser(c,k,[[nom,'#fff4de']],552,541,21,112,'600');
+}
+async function mini(nom){const l=langue;const[f,t]=await Promise.all([miniFond||=image('mini.jpg?v=3'),calque('h-'+l)]);if(l!==langue)return;const c=$('mini').getContext('2d');c.drawImage(f,0,0,640,480);c.drawImage(t,0,0,640,480);poser(c,640/1200,[[nom,'#ffd98a']],862,L().rtl?632:568,56,580,'700')}
 
-/* GIF : on relit le fond, on pose le pseudo, on réécrit. Même palette, donc aucune perte. */
-function lireGif(b){
-  let p=13;const w=b[6]|b[7]<<8,h=b[8]|b[9]<<8,n=2<<(b[10]&7),pal=b.slice(p,p+n*3);p+=n*3;
-  const images=[];let delai=5,trans=-1;
-  const blocs=()=>{const t=[];let l;while(l=b[p++]){t.push(b.subarray(p,p+l));p+=l}return t};
-  for(;;){const o=b[p++];
-    if(o===0x21){const e=b[p++];if(e===0xf9){trans=b[p+1]&1?b[p+4]:-1;delai=b[p+2]|b[p+3]<<8}blocs()}
-    else if(o===0x2c){const x=b[p]|b[p+1]<<8,y=b[p+2]|b[p+3]<<8,iw=b[p+4]|b[p+5]<<8,ih=b[p+6]|b[p+7]<<8,fl=b[p+8];p+=9;
-      if(fl&0xc0)throw Error('format');const min=b[p++];images.push({x,y,w:iw,h:ih,delai,trans,min,d:blocs()})}
-    else break}
-  return{w,h,pal,n,images};
-}
-function delzw(im){
-  const out=new Uint8Array(im.w*im.h),pre=new Uint16Array(4096),suf=new Uint8Array(4096),pile=new Uint8Array(4097),clear=1<<im.min;
-  let taille=im.min+1,suiv=clear+2,vieux=-1,prem=0,acc=0,nb=0,o=0;for(let i=0;i<clear;i++)suf[i]=i;
-  for(const bl of im.d)for(let i=0;i<bl.length;i++){acc|=bl[i]<<nb;nb+=8;
-    while(nb>=taille){let c=acc&((1<<taille)-1);acc>>>=taille;nb-=taille;
-      if(c===clear){taille=im.min+1;suiv=clear+2;vieux=-1;continue}if(c===clear+1)return out;
-      if(vieux<0){out[o++]=prem=suf[c];vieux=c;continue}
-      const recu=c;let s=0;if(c>=suiv){pile[s++]=prem;c=vieux}while(c>=clear){pile[s++]=suf[c];c=pre[c]}prem=suf[c];pile[s++]=prem;
-      while(s)out[o++]=pile[--s];if(suiv<4096){pre[suiv]=vieux;suf[suiv++]=prem;if(suiv===1<<taille&&taille<12)taille++}vieux=recu}}
-  return out;
-}
-class Sortie{constructor(){this.b=new Uint8Array(1<<22);this.n=0}
-  o(v){if(this.n===this.b.length){const a=new Uint8Array(this.b.length*2);a.set(this.b);this.b=a}this.b[this.n++]=v}
-  s(v){this.o(v&255);this.o(v>>8&255)}}
-const cles=new Int32Array(1<<15),vals=new Uint16Array(1<<15);
-function lzw(px,out){
-  out.o(8);let acc=0,nb=0,taille=9,suiv=258,bloc=[];
-  const vider=()=>{if(bloc.length){out.o(bloc.length);for(const v of bloc)out.o(v);bloc=[]}};
-  const mettre=c=>{acc|=c<<nb;nb+=taille;while(nb>=8){bloc.push(acc&255);acc>>>=8;nb-=8;if(bloc.length===255)vider()}};
-  cles.fill(-1);mettre(256);let cur=px[0];
-  for(let i=1;i<px.length;i++){const k=cur<<8|px[i];let h=(k*40503>>>5)&32767;while(cles[h]!==-1&&cles[h]!==k)h=h+1&32767;
-    if(cles[h]===k){cur=vals[h];continue}
-    mettre(cur);if(suiv<4096){if(suiv===1<<taille)taille++;cles[h]=k;vals[h]=suiv++}else{mettre(256);cles.fill(-1);taille=9;suiv=258}cur=px[i]}
-  mettre(cur);mettre(257);if(nb)bloc.push(acc&255);vider();out.o(0);
-}
 let base;
-const charger=()=>base||=fetch('base.gif?v=2').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>lireGif(new Uint8Array(b))).catch(e=>{base=null;throw e});
-async function fabriquer(nom,avance){
-  const G=await charger(),{w,h,pal}=G,N=w*h,cv=document.createElement('canvas');cv.width=w;cv.height=h;
-  const c=cv.getContext('2d',{willReadFrequently:true});ecrire(c,nom,w/1200);const T=c.getImageData(0,0,w,h).data,zone=[];
-  for(let i=0;i<N;i++)if(T[i*4+3]>3)zone.push(i);
-  const tr=G.images.find(i=>i.trans>=0)?.trans??255,memo=new Map();
-  const proche=(r,g,b)=>{const k=r>>2<<12|g>>2<<6|b>>2;let v=memo.get(k);if(v!==undefined)return v;let m=1e9;for(let i=0;i<G.n;i++){if(i===tr)continue;const x=pal[i*3]-r,y=pal[i*3+1]-g,z=pal[i*3+2]-b,d=x*x*2+y*y*4+z*z*3;if(d<m){m=d;v=i}}memo.set(k,v);return v};
-  const out=new Sortie(),plein=new Uint8Array(N),avant=new Uint8Array(N).fill(tr),ici=new Uint8Array(N);
-  for(const ch of'GIF89a')out.o(ch.charCodeAt());out.s(w);out.s(h);out.o(0xf7);out.o(0);out.o(0);for(let i=0;i<768;i++)out.o(pal[i]||0);
-  for(const v of[0x21,0xff,11])out.o(v);for(const ch of'NETSCAPE2.0')out.o(ch.charCodeAt());for(const v of[3,1,0,0,0])out.o(v);
-  for(let f=0;f<G.images.length;f++){const im=G.images[f],d=delzw(im);
-    for(let y=0,q=0;y<im.h;y++)for(let x=0,o=(y+im.y)*w+im.x;x<im.w;x++,q++,o++)if(d[q]!==im.trans)plein[o]=d[q];
-    ici.set(plein);for(const i of zone){const a=T[i*4+3]/255,p=plein[i]*3;ici[i]=proche(pal[p]*(1-a)+T[i*4]*a,pal[p+1]*(1-a)+T[i*4+1]*a,pal[p+2]*(1-a)+T[i*4+2]*a)}
-    const px=new Uint8Array(N);for(let i=0;i<N;i++){px[i]=f&&ici[i]===avant[i]?tr:ici[i]}avant.set(ici);
-    for(const v of[0x21,0xf9,4,f?5:4])out.o(v);out.s(im.delai);out.o(tr);out.o(0);out.o(0x2c);out.s(0);out.s(0);out.s(w);out.s(h);out.o(0);lzw(px,out);
-    if(f%4===3){avance((f+1)/G.images.length);await new Promise(r=>setTimeout(r))}}
-  out.o(0x3b);return new Blob([out.b.subarray(0,out.n)],{type:'image/gif'});
-}
+const charger=()=>base||=fetch('fond.gif?v=3').then(r=>{if(!r.ok)throw Error(r.status);return r.arrayBuffer()}).then(b=>lireGif(new Uint8Array(b))).catch(e=>{base=null;throw e});
+async function monGif(nom,avance){const[G,t]=await Promise.all([charger(),calque('w-'+langue)]),cv=document.createElement('canvas');cv.width=G.w;cv.height=G.h;const c=cv.getContext('2d',{willReadFrequently:true});c.imageSmoothingQuality='high';ecrire(c,nom,G.w/1200,t);
+  return new Blob([await fabriquer(G,c.getImageData(0,0,G.w,G.h).data,avance)],{type:'image/gif'})}
+
+/* GIF Discord au nom de la personne : fabriqué par le petit serveur. S'il ne répond pas, GIF commun de la même langue. */
+const SERVEUR='';let serveurOk=false;
+const gifPerso=n=>`${SERVEUR}/g/${langue}/${encodeURIComponent(n).replace(/'/g,'%27')}.gif`;
+const verifier=n=>{serveurOk=false;if(!SERVEUR)return;const u=gifPerso(n);fetch(u,{method:'HEAD',referrerPolicy:'no-referrer'}).then(x=>{if(x.ok&&u===gifPerso(nomCree))serveurOk=true}).catch(()=>{})};
+const gifDiscord=()=>serveurOk?gifPerso(nomCree):`${SITE}gif/${langue}.gif`;
 
 /* Compteur anonyme : +1 par appareil, rien d'autre n'est envoyé */
 const enLigne=location.hostname==='lilynovinski.github.io',CPT='https://abacus.jasoncameron.dev',ESPACE=enLigne?'chaine-2027-q7v4':'chaine-2027-test';
-const total=n=>{if(n>=10){$('total').textContent=`${n.toLocaleString('fr-FR')} personnes dans la chaîne`;$('total').hidden=false}};
+let dernier=0;const total=n=>{if(n>=10){dernier=n;$('total').textContent=L().total.replace('{n}',n.toLocaleString(langue));$('total').hidden=false}};
 async function compter(cle){try{const m='2027-'+cle;if(localStorage.getItem(m))return;localStorage.setItem(m,'1');
   const x=await fetch(`${CPT}/hit/${ESPACE}/${cle}`,{referrerPolicy:'no-referrer'});if(!x.ok){localStorage.removeItem(m);return}return(await x.json()).value}catch{}}
 compter('visites');
@@ -236,47 +206,53 @@ requestAnimationFrame(()=>requestAnimationFrame(()=>{fils();$('fil1').classList.
 /* Interface */
 const ctx=$('texte').getContext('2d');let url,fichier,nomCree='',tour=0;
 const venu=(()=>{try{return propre(decodeURIComponent(location.hash.slice(1)))}catch{return''}})();
-if(venu){const b=document.createElement('b');b.textContent=venu;$('titre').replaceChildren(b," te passe l'étincelle. À ton tour !")}
-const apercu=()=>{const n=propre($('pseudo').value)||venu||'Ton pseudo';ctx.clearRect(0,0,1200,600);ecrire(ctx,n,1)};
+const apercu=async()=>{const l=langue,dessine=t=>{const n=propre($('pseudo').value)||venu||L().champ;ctx.clearRect(0,0,1200,600);ecrire(ctx,n,1,t)};try{const t=await calque('w-'+l);if(l===langue)dessine(t)}catch{dessine()}};
 const nomFichier=e=>`2027-lily-${nomCree.normalize('NFD').replace(/[^a-z0-9]+/gi,'-').replace(/^-|-$/g,'').toLowerCase()||'carte'}.${e}`;
-const lien=()=>`${SITE}#${encodeURIComponent(nomCree)}`, phrase=()=>`Bonne année 2027 ! 🎆 ${nomCree} te passe l'étincelle, à ton tour ✨`;
-const tactile=matchMedia('(pointer:coarse)').matches&&!!navigator.share;if(tactile)$('lien').lastElementChild.textContent='Envoyer ailleurs';
+const lien=()=>`${SITE}${langue==='fr'?'':langue+'/'}#${encodeURIComponent(nomCree)}`, phrase=()=>`${L().an}${L().sep}🎆 ${L().passe.replace('{n}',nomCree)} ✨`;
+const tactile=matchMedia('(pointer:coarse)').matches&&!!navigator.share;
+const animer=()=>{$('fond').src='fond.jpg?v=3';$('texte').hidden=false;delete $('fond').dataset.venu};
+const accueillir=()=>{if(!venu)return;const moi=tour,l=langue;monGif(venu,()=>{}).then(b=>{if(moi!==tour||l!==langue)return;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);$('fond').src=url;$('texte').hidden=true;$('fond').dataset.venu=1}).catch(()=>{})};
+function remplirApercu(){const n=nomCree;for(const x of document.querySelectorAll('.nom'))x.textContent=n;$('avatar').textContent=[...n][0].toUpperCase();$('adresse').textContent=decodeURIComponent(lien().slice(8));$('heure').textContent=new Date().toLocaleTimeString(langue,{hour:'2-digit',minute:'2-digit'});
+  const a=document.createElement('u');a.textContent=L().an;$('ligne1').replaceChildren('🎆 ',a,L().sep,...decoupe(n).map(([s,c])=>{if(s!==n)return s;const b=document.createElement('strong');b.textContent=n;return b}));mini(n).catch(()=>{})}
+function traduire(){const T=L();document.documentElement.lang=langue;document.documentElement.dir=T.rtl?'rtl':'ltr';document.title=`${T.an} · Lily`;
+  for(const e of document.querySelectorAll('[data-t]'))e.textContent=T[e.dataset.t];if(tactile)$('lien').lastElementChild.textContent=T.ailleurs;
+  if(venu){const b=document.createElement('b');b.textContent=venu;$('titre').replaceChildren(...T.passe.split(/(\{n\})/).filter(Boolean).map(s=>s==='{n}'?b:s),(T.rtl?'. ':'. ')+T.tour)}else $('titre').textContent=T.h1;
+  $('pseudo').placeholder=T.champ;$('pseudo').setAttribute('aria-label',T.champ);$('langue').setAttribute('aria-label',T.langue);$('manuel').setAttribute('aria-label',T.apercu);
+  document.querySelectorAll('#doigt input').forEach((b,i)=>b.setAttribute('aria-label',T.tons[i]));$('suite').textContent='';$('manuel').hidden=true;if(dernier)total(dernier);apercu()}
+$('langue').append(...Object.entries(LANGUES).map(([k,v])=>new Option(v.nom,k)));$('langue').value=langue;
+$('langue').onchange=()=>{langue=$('langue').value;try{localStorage.setItem('2027-langue',langue)}catch{}const refaire=!!nomCree;traduire();$('discord').classList.remove('fait');animer();if(refaire)creer(true);else{tour++;$('creer').disabled=false;$('etat').textContent='';accueillir()}requestAnimationFrame(fils)};
 
-$('pseudo').addEventListener('input',()=>{tour++;$('actions').hidden=true;$('fil2').classList.remove('on');$('etat').textContent='';$('texte').hidden=false;$('creer').disabled=false;if(nomCree||$('fond').dataset.venu){$('fond').src='carte.jpg?v=2';delete $('fond').dataset.venu;nomCree=''}apercu()});
-$('f').addEventListener('submit',async e=>{e.preventDefault();const n=propre($('pseudo').value);if(!n){$('etat').textContent='Écris un pseudo avec des lettres ou des chiffres.';return}
-  const moi=++tour;$('creer').disabled=true;$('etat').textContent='Je prépare ta carte…';
-  try{const b=await fabriquer(n,k=>{if(moi===tour)$('etat').textContent=`Je prépare ta carte… ${Math.round(k*100)} %`});if(moi!==tour)return;
+$('pseudo').addEventListener('input',()=>{tour++;$('actions').hidden=true;$('fil2').classList.remove('on');$('etat').textContent='';$('texte').hidden=false;$('creer').disabled=false;if(nomCree||$('fond').dataset.venu){animer();nomCree=''}apercu()});
+async function creer(discret){const n=propre($('pseudo').value);if(!n){$('etat').textContent=L().vide;return}
+  const moi=++tour;$('creer').disabled=true;$('etat').textContent=L().prep;
+  try{const b=await monGif(n,k=>{if(moi===tour)$('etat').textContent=`${L().prep} ${Math.round(k*100)} %`});if(moi!==tour)return;
     compter('cartes').then(v=>v&&total(v));
     nomCree=n;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);fichier=new File([b],nomFichier('gif'),{type:'image/gif'});
-    $('fond').src=url;$('texte').hidden=true;$('gif').href=url;$('gif').download=fichier.name;
-    for(const x of document.querySelectorAll('.nom'))x.textContent=n;$('avatar').textContent=[...n][0].toUpperCase();$('adresse').textContent=lien().slice(8);$('heure').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
-    $('suite').textContent='';$('actions').hidden=false;$('etat').textContent="C'est prêt ! Copie, colle sur Discord : le GIF et le lien partent ensemble.";
+    $('fond').src=url;$('texte').hidden=true;$('gif').href=url;$('gif').download=fichier.name;verifier(n);remplirApercu();
+    $('suite').textContent='';$('actions').hidden=false;$('etat').textContent=L().pret;if(discret){fils();return}
     document.activeElement.blur?.();setTimeout(()=>{if(moi!==tour)return;fils();$('fil2').classList.add('on');if($('discord').getBoundingClientRect().bottom>innerHeight)$('discord').scrollIntoView({block:'end',behavior:calme?'auto':'smooth'})},600);ciel.fete($('carte'));
-  }catch(err){console.error(err);if(moi===tour)$('etat').textContent='Le GIF n’a pas pu être créé. Vérifie ta connexion et réessaie.'}
-  finally{if(moi===tour)$('creer').disabled=false}});
+  }catch(err){console.error(err);if(moi===tour)$('etat').textContent=L().erreur}
+  finally{if(moi===tour)$('creer').disabled=false}}
+$('f').addEventListener('submit',e=>{e.preventDefault();creer()});
 
-// copie : méthode moderne, sinon l'ancienne, sinon le texte s'affiche déjà sélectionné. « Copié » seulement si c'est vrai.
-const ancienne=t=>{const z=document.createElement('textarea');z.value=t;z.readOnly=true;z.style.cssText='position:fixed;top:0;left:0;opacity:0;font-size:16px';document.body.append(z);z.focus({preventScroll:true});z.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand('copy')}catch{}z.remove();return ok};
 const copier=async(t,ok)=>{let fait=false;$('manuel').hidden=true;
   try{await Promise.race([navigator.clipboard.writeText(t),new Promise((_,non)=>setTimeout(non,1500))]);fait=true}catch{fait=ancienne(t)}
-  if(fait)$('suite').textContent=ok;else{$('suite').textContent='Ton navigateur bloque la copie : copie ce texte à la main.';$('manuel').hidden=false;$('manuel').value=t;$('manuel').focus();$('manuel').select()}
+  if(fait)$('suite').textContent=ok;else{$('suite').textContent=L().manuel;$('manuel').hidden=false;$('manuel').value=t;$('manuel').focus();$('manuel').select()}
   return fait};
-const TONS=[['👇','jaune'],['👇🏻','peau claire'],['👇🏼','peau plutôt claire'],['👇🏽','peau mate'],['👇🏾','peau plutôt foncée'],['👇🏿','peau foncée']];
-let doigt=0;try{doigt=+localStorage.getItem('2027-doigt')||0}catch{}if(!TONS[doigt])doigt=0;$('main').textContent=TONS[doigt][0];
-TONS.forEach(([e,nom],i)=>{const l=document.createElement('label'),b=document.createElement('input'),s=document.createElement('span');b.type='radio';b.name='doigt';b.checked=i===doigt;b.setAttribute('aria-label',nom);s.textContent=e;
+const TONS=['👇','👇🏻','👇🏼','👇🏽','👇🏾','👇🏿'];
+let doigt=0;try{doigt=+localStorage.getItem('2027-doigt')||0}catch{}if(!TONS[doigt])doigt=0;$('main').textContent=TONS[doigt];
+TONS.forEach((e,i)=>{const l=document.createElement('label'),b=document.createElement('input'),s=document.createElement('span');b.type='radio';b.name='doigt';b.checked=i===doigt;s.textContent=e;
   b.onchange=()=>{doigt=i;$('main').textContent=e;try{localStorage.setItem('2027-doigt',i)}catch{}};l.append(b,s);$('doigt').append(l)});
 // un seul message : le GIF (lien caché derrière « Bonne année 2027 ») + le lien de la page (entre <> : pas de deuxième aperçu)
-const pourDiscord=avecGif=>`🎆 ${avecGif?`[Bonne année 2027](${SITE}chaine.gif)`:'Bonne année 2027'} ! **${nomCree.replace(/[_*~`|\\]/g,'\\$&')}** te passe l'étincelle ${TONS[doigt][0]}\n✨ Fais ta carte ici : <${lien()}>`;
+const pourDiscord=avecGif=>{const T=L(),gras=`**${nomCree.replace(/[_*~`|\\]/g,'\\$&')}**`;return `🎆 ${avecGif?`[${T.an}](${gifDiscord()})`:T.an}${T.sep}${T.passe.replace('{n}',()=>gras)} ${TONS[doigt]}\n✨ ${T.fais} <${lien()}>`};
 let retour;
-$('discord').onclick=async()=>{if(!await copier(pourDiscord(true),'Colle-le dans tes MP et tes serveurs.'))return;const s=$('discord').lastElementChild;s.textContent='Copié !';$('discord').classList.add('fait');ciel.fete($('discord'));clearTimeout(retour);retour=setTimeout(()=>{s.textContent='Copier pour Discord';$('discord').classList.remove('fait')},2400)};
-$('gif').addEventListener('click',()=>{copier(pourDiscord(false),'GIF téléchargé et message copié : dépose le GIF sur Discord, colle le message, puis envoie.')});
-const copierLien=()=>copier(`${phrase()}\n${lien()}`,'Lien copié, la carte apparaît avec.');
+$('discord').onclick=async()=>{if(!await copier(pourDiscord(true),L().colle))return;const s=$('discord').lastElementChild;s.textContent=L().copie;$('discord').classList.add('fait');ciel.fete($('discord'));clearTimeout(retour);retour=setTimeout(()=>{s.textContent=L().copier;$('discord').classList.remove('fait')},2400)};
+$('gif').addEventListener('click',()=>{copier(pourDiscord(false),L().gifok)});
+const copierLien=()=>copier(`${phrase()}\n${lien()}`,L().lienok);
 $('lien').onclick=()=>tactile?navigator.share({text:phrase(),url:lien()}).catch(e=>{if(e.name!=='AbortError')copierLien()}):copierLien();
-$('hd').onclick=async()=>{const im=new Image();im.src='carte.jpg?v=2';await im.decode();const c=document.createElement('canvas');c.width=2400;c.height=1200;const x=c.getContext('2d');x.drawImage(im,0,0,2400,1200);ecrire(x,nomCree,2);
+$('hd').onclick=async()=>{const[im,t]=await Promise.all([image('fond.jpg?v=3'),calque('w-'+langue)]),c=document.createElement('canvas');c.width=2400;c.height=1200;const x=c.getContext('2d');x.drawImage(im,0,0,2400,1200);ecrire(x,nomCree,2,t);
   c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=nomFichier('jpg');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)},'image/jpeg',.93)};
-apercu();document.fonts?.ready.then(apercu);
-// arrivée par le lien de quelqu'un : sa carte s'anime
-if(venu){const moi=tour;fabriquer(venu,()=>{}).then(b=>{if(moi!==tour)return;url=URL.createObjectURL(b);$('fond').src=url;$('texte').hidden=true;$('fond').dataset.venu=1}).catch(()=>{})}
+traduire();document.fonts?.ready.then(apercu);accueillir();
 </script>
 </body>
 </html>
