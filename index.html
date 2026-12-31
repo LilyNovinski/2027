@@ -46,6 +46,8 @@ button:disabled{opacity:.6;cursor:default}
 #doigt span{display:grid;place-items:center;width:46px;height:46px;font-size:24px;border:2px solid #57428f;border-radius:12px;background:var(--prune)}
 #doigt :checked+span{border-color:var(--or);background:#4a2f86}
 #doigt :focus-visible+span{outline:3px solid var(--or);outline-offset:2px}
+#cacher{flex:1 0 100%;margin:2px 0 6px;font-weight:400;display:flex;align-items:center;gap:10px;cursor:pointer}
+#cacher input{flex:none;width:22px;height:22px;margin:0;accent-color:var(--rose)}
 #discord{flex-basis:100%;font-size:20px}
 #etat{min-height:1.5em;margin:12px 0 0;color:var(--or)}
 footer{margin-top:22px;font-size:14px;color:var(--doux)}
@@ -63,6 +65,7 @@ footer{margin-top:22px;font-size:14px;color:var(--doux)}
   <p id="etat" role="status"></p>
   <div class="actions" id="actions" hidden>
     <fieldset id="doigt"><legend>Couleur du doigt dans le message</legend></fieldset>
+    <label id="cacher"><input type="checkbox" id="spoil"> Cacher le GIF en spoiler</label>
     <button class="fort" id="discord">Copier pour Discord</button>
     <button id="lien">Copier juste le lien</button>
     <a class="btn" id="gif">Télécharger mon GIF</a>
@@ -167,19 +170,22 @@ $('f').addEventListener('submit',async e=>{e.preventDefault();const n=propre($('
   try{const b=await fabriquer(n,k=>{if(moi===tour)$('etat').textContent=`Je prépare ta carte… ${Math.round(k*100)} %`});if(moi!==tour)return;
     compter('cartes').then(v=>v&&total(v));
     nomCree=n;if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(b);fichier=new File([b],nomFichier('gif'),{type:'image/gif'});
-    $('fond').src=url;$('texte').hidden=true;$('gif').href=url;$('gif').download='SPOILER_'+fichier.name;
+    $('fond').src=url;$('texte').hidden=true;$('gif').href=url;nommer();
     $('actions').hidden=false;$('etat').textContent="C'est prêt ! Copie, colle sur Discord : le GIF et le lien partent ensemble.";
   }catch(err){console.error(err);if(moi===tour)$('etat').textContent='Le GIF n’a pas pu être créé. Vérifie ta connexion et réessaie.'}
   finally{if(moi===tour)$('creer').disabled=false}});
 const copier=async(t,ok)=>{try{await navigator.clipboard.writeText(t);$('etat').textContent=ok}catch{prompt('Copie ce message :',t)}};
-// un seul message : GIF en spoiler (entre ||) + lien de la page (entre <> pour ne pas afficher un deuxième aperçu)
+// un seul message : le GIF (lien caché derrière « Bonne année 2027 », ou en spoiler) + le lien de la page (entre <> : pas de deuxième aperçu)
 const TONS=[['👇','jaune'],['👇🏻','peau claire'],['👇🏼','peau plutôt claire'],['👇🏽','peau mate'],['👇🏾','peau plutôt foncée'],['👇🏿','peau foncée']];
 let doigt=0;try{doigt=+localStorage.getItem('2027-doigt')||0}catch{}if(!TONS[doigt])doigt=0;
 TONS.forEach(([e,nom],i)=>{const l=document.createElement('label'),b=document.createElement('input'),s=document.createElement('span');b.type='radio';b.name='doigt';b.checked=i===doigt;b.setAttribute('aria-label',nom);s.textContent=e;
   b.onchange=()=>{doigt=i;try{localStorage.setItem('2027-doigt',i)}catch{}$('etat').textContent=''};l.append(b,s);$('doigt').append(l)});
-const pourDiscord=avecGif=>`🎆 **${nomCree.replace(/[_*~`|\\]/g,'\\$&')}** te passe l'étincelle, clique pour l'allumer ${TONS[doigt][0]}\n${avecGif?`|| ${SITE}etincelle.gif ||\n`:''}✨ Fais ta carte ici : <${lien()}>`;
+const pourDiscord=avecGif=>{const gif=SITE+'chaine.gif',spoil=$('spoil').checked,nom=nomCree.replace(/[_*~`|\\]/g,'\\$&');
+  return `🎆 ${avecGif&&!spoil?`[Bonne année 2027](${gif})`:'Bonne année 2027'} ! **${nom}** te passe l'étincelle ${TONS[doigt][0]}\n${avecGif&&spoil?`|| ${gif} ||\n`:''}✨ Fais ta carte ici : <${lien()}>`};
+const nommer=()=>{if(fichier)$('gif').download=($('spoil').checked?'SPOILER_':'')+fichier.name};
+$('spoil').onchange=()=>{nommer();$('etat').textContent=''};
 $('discord').onclick=()=>copier(pourDiscord(true),'Copié ! Colle-le dans tes MP et tes serveurs.');
-// secours : le vrai fichier (Discord le met en spoiler grâce à son nom) + le message déjà copié
+// secours : le vrai fichier (le nom SPOILER_ le cache si la case est cochée) + le message déjà copié
 $('gif').addEventListener('click',()=>copier(pourDiscord(false),'GIF téléchargé et message copié : dépose le GIF sur Discord, colle le message, puis envoie.'));
 const copierLien=()=>copier(`${phrase()}\n${lien()}`,'Lien copié, la carte apparaît avec.');
 $('lien').onclick=()=>tactile?navigator.share({text:phrase(),url:lien()}).catch(e=>{if(e.name!=='AbortError')copierLien()}):copierLien();
